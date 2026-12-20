@@ -163,7 +163,11 @@ export function resolveKillerBalance(data, selectedKillerName, lang = 'ru') {
   const requiredMaps = (ov.Map || [])
     .map((id) => mapById.get(String(id)))
     .filter(Boolean)
-    .map((m) => `${m.Realm} — ${m.Name}`)
+    .map((m) => {
+      const realm = getLocalizedFrom(ruLoc?.realms, m.Realm, lang)
+      const name = getLocalizedFrom(ruLoc?.maps, m.Name, lang)
+      return `${realm} — ${name}`
+    })
 
   const tierNames = (ov.BalanceTiers || [])
     .map((idx) => tiers[idx]?.Name)
