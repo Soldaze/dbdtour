@@ -120,13 +120,42 @@ export function HorizonShader() {
     let curY = 0.5
     let targetActive = 0
     let curActive = 0
+    let pendingW = 0
+    let pendingH = 0
 
-    const resize = () => {
+    const syncPendingSize = () => {
       const rect = wrap.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 1.25)
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr))
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr))
-      gl.viewport(0, 0, canvas.width, canvas.height)
+      pendingW = Math.max(1, Math.floor(rect.width * dpr))
+      pendingH = Math.max(1, Math.floor(rect.height * dpr))
+    }
+
+    const applySizeIfNeeded = () => {
+      if (pendingW > 0 && pendingH > 0 && (canvas.width !== pendingW || canvas.height !== pendingH)) {
+        canvas.width = pendingW
+        canvas.height = pendingH
+        gl.viewport(0, 0, pendingW, pendingH)
+      }
+    }
+
+    const drawFrame = () => {
+      applySizeIfNeeded()
+      gl.useProgram(prog)
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+      gl.enableVertexAttribArray(posLoc)
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0)
+      gl.uniform2f(uRes, canvas.width, canvas.height)
+      gl.uniform1f(uTime, elapsed)
+      gl.uniform2f(uPointer, curX, curY)
+      gl.uniform1f(uPointerActive, reduced ? 0 : curActive)
+      gl.drawArrays(gl.TRIANGLES, 0, 6)
+    }
+
+    const resize = () => {
+      syncPendingSize()
+      if (reduced || !visible) {
+        drawFrame()
+      }
     }
 
     const onPointerMove = (e) => {
@@ -158,23 +187,14 @@ export function HorizonShader() {
       curY += (targetY - curY) * damp
       curActive += (targetActive - curActive) * damp
 
-      gl.useProgram(prog)
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf)
-      gl.enableVertexAttribArray(posLoc)
-      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0)
-      gl.uniform2f(uRes, canvas.width, canvas.height)
-      gl.uniform1f(uTime, elapsed)
-      gl.uniform2f(uPointer, curX, curY)
-      gl.uniform1f(uPointerActive, reduced ? 0 : curActive)
-      gl.drawArrays(gl.TRIANGLES, 0, 6)
+      drawFrame()
 
       if (!reduced) rafId = requestAnimationFrame(render)
     }
 
-    resize()
-    if (reduced) {
-      render(0)
-    } else {
+    syncPendingSize()
+    drawFrame()
+    if (!reduced) {
       rafId = requestAnimationFrame(render)
     }
 
