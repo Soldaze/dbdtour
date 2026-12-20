@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+@theme {
+  --font-dot: "DotGothic16", ui-monospace, monospace;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ground: #000000;
+  --color-card: #0b0b0d;
+  --color-card-hover: #121216;
+  --color-footer: #080808;
+  --color-ink: #ffffff;
+  --color-ink-soft: #e5e5e5;
+  --color-muted: rgba(255, 255, 255, 0.56);
+  --color-faint: rgba(255, 255, 255, 0.34);
+  --color-crimson: #e03a48;
+  --color-amber: #e2934b;
+  --color-mint: #53b888;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #000000;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+.font-dot {
+  font-family: var(--font-dot);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .lane-card {
+    background-color: rgba(11, 11, 13, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 28px;
+  }
+
+  .lane-inset {
+    background-color: rgba(5, 5, 7, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+  }
+
+  .placeholder-frame {
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.015),
+        rgba(255, 255, 255, 0.015) 8px,
+        rgba(255, 255, 255, 0.04) 8px,
+        rgba(255, 255, 255, 0.04) 16px
+      ),
+      #0d0d10;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+  }
+}
+
+@property --conic-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-conic {
+  to {
+    --conic-angle: 360deg;
+  }
+}
+
+.focal-conic-wrap {
+  position: relative;
+  border-radius: 29px;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--conic-angle),
+    rgba(224, 58, 72, 0.9),
+    rgba(255, 255, 255, 0.25),
+    rgba(226, 147, 75, 0.7),
+    rgba(255, 255, 255, 0.12),
+    rgba(224, 58, 72, 0.9)
+  );
+  animation: spin-conic 4.5s linear infinite;
+}
+
+.focal-conic-inner {
+  border-radius: 28px;
+  background-color: #0b0b0d;
+  height: 100%;
+}
+
+@keyframes glyph-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-glyph {
+  display: inline-block;
+  opacity: 0;
+  animation: glyph-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-ambient {
+  background: radial-gradient(
+    ellipse 60% 65% at 51% 6%,
+    #1e1e1e 0%,
+    #1d1d1d 10%,
+    rgba(30, 30, 30, 0.63) 40%,
+    rgba(30, 30, 30, 0.2) 70%,
+    transparent 100%
+  );
+}
+
+@keyframes orb-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 5vh, 0) scale(1.12); }
+}
+
+@keyframes orb-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-7vw, -4vh, 0) scale(1.08); }
+}
+
+@keyframes orb-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vw, -6vh, 0) scale(1.15); }
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+
+@property --scene-key {
+  syntax: "<color>";
+  initial-value: rgba(160, 174, 196, 0.14);
+  inherits: true;
+}
+
+@property --scene-fill {
+  syntax: "<color>";
+  initial-value: rgba(116, 123, 134, 0.12);
+  inherits: true;
+}
+
+@property --scene-rim {
+  syntax: "<color>";
+  initial-value: rgba(227, 231, 237, 0.08);
+  inherits: true;
+}
+
+.scene-root {
+  --scene-key: rgba(160, 174, 196, 0.16);
+  --scene-fill: rgba(116, 123, 134, 0.12);
+  --scene-rim: rgba(227, 231, 237, 0.08);
+  transition:
+    --scene-key 1.3s cubic-bezier(0.4, 0, 0.2, 1),
+    --scene-fill 1.3s cubic-bezier(0.4, 0, 0.2, 1),
+    --scene-rim 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scene-root[data-scene="format"] {
+  --scene-key: rgba(180, 74, 88, 0.20);
+  --scene-fill: rgba(120, 135, 160, 0.14);
+  --scene-rim: rgba(220, 226, 238, 0.09);
+}
+
+.scene-root[data-scene="scoring"],
+.scene-root[data-scene="calculator"] {
+  --scene-key: rgba(83, 184, 136, 0.18);
+  --scene-fill: rgba(196, 62, 78, 0.18);
+  --scene-rim: rgba(197, 139, 144, 0.11);
+}
+
+.scene-root[data-scene="bracket"] {
+  --scene-key: rgba(208, 62, 78, 0.24);
+  --scene-fill: rgba(197, 139, 144, 0.16);
+  --scene-rim: rgba(145, 158, 180, 0.12);
+}
+
+.scene-root[data-scene="rules"],
+.scene-root[data-scene="builds"] {
+  --scene-key: rgba(132, 148, 178, 0.18);
+  --scene-fill: rgba(163, 68, 80, 0.16);
+  --scene-rim: rgba(227, 231, 237, 0.08);
+}
+
+.ambient-orb-1 {
+  top: 18%;
+  left: -8%;
+  width: 42vw;
+  height: 42vw;
+  max-width: 600px;
+  max-height: 600px;
+  background: radial-gradient(circle, var(--scene-key) 0%, transparent 70%);
+  animation: orb-drift-1 18s ease-in-out infinite;
+}
+
+.ambient-orb-2 {
+  top: 48%;
+  right: -10%;
+  width: 46vw;
+  height: 46vw;
+  max-width: 660px;
+  max-height: 660px;
+  background: radial-gradient(circle, var(--scene-fill) 0%, transparent 70%);
+  animation: orb-drift-2 22s ease-in-out infinite;
+}
+
+.ambient-orb-3 {
+  bottom: 10%;
+  left: 28%;
+  width: 38vw;
+  height: 38vw;
+  max-width: 540px;
+  max-height: 540px;
+  background: radial-gradient(circle, var(--scene-rim) 0%, transparent 70%);
+  animation: orb-drift-3 25s ease-in-out infinite;
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-block[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes spring-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.spring-item {
+  animation: spring-reveal 0.52s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+}
+
+.builder-spring-grid {
+  transition:
+    grid-template-columns 0.56s cubic-bezier(0.34, 1.28, 0.64, 1),
+    gap 0.45s ease;
+}
+
+.builder-spring-panel {
+  transition: height 0.56s cubic-bezier(0.34, 1.28, 0.64, 1);
+}
+
+.reveal-3d {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 32px, -26px) rotateX(2deg);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-3d[data-visible="true"] {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+@property --rl-key {
+  syntax: "<color>";
+  initial-value: rgba(83, 184, 136, 0.16);
+  inherits: true;
+}
+
+@property --rl-fill {
+  syntax: "<color>";
+  initial-value: rgba(116, 123, 134, 0.14);
+  inherits: true;
+}
+
+@property --rl-rim {
+  syntax: "<color>";
+  initial-value: rgba(224, 58, 72, 0.12);
+  inherits: true;
+}
+
+.reflected-light-field {
+  --rl-key: rgba(83, 184, 136, 0.16);
+  --rl-fill: rgba(116, 123, 134, 0.13);
+  --rl-rim: rgba(224, 58, 72, 0.10);
+  background:
+    radial-gradient(29% 43% at 84% 42%, var(--rl-key), transparent 72%),
+    radial-gradient(26% 37% at 64% 29%, var(--rl-fill), transparent 70%),
+    radial-gradient(30% 25% at 75% 85%, var(--rl-rim), transparent 72%),
+    radial-gradient(15% 29% at 18% 54%, var(--rl-key), transparent 72%);
+  transition:
+    --rl-key 1.3s cubic-bezier(0.4, 0, 0.2, 1),
+    --rl-fill 1.3s cubic-bezier(0.4, 0, 0.2, 1),
+    --rl-rim 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
+}
+
+.reflected-light-field[data-tone="ban"] {
+  --rl-key: rgba(224, 58, 72, 0.20);
+  --rl-fill: rgba(163, 68, 80, 0.15);
+  --rl-rim: rgba(197, 139, 144, 0.12);
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: hero-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .focal-conic-wrap,
+  .ambient-orb,
+  .spring-item {
+    animation: none;
+  }
+  .builder-spring-grid,
+  .builder-spring-panel,
+  .reflected-light-field {
+    transition: none;
+  }
+  .hero-glyph,
+  .hero-stagger,
+  .reveal-block,
+  .reveal-3d {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}

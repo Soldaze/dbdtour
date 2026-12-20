@@ -1,0 +1,222 @@
+{
+    "Survivor": [
+        {
+            "id": 0,
+            "name": "Bloodied Blueprint",
+            "icon": "public/Offerings/Bloodied-Blueprint.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 1,
+            "name": "Torn Blueprint",
+            "icon": "public/Offerings/Torn-Blueprint.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 2,
+            "name": "Annotated Blueprint",
+            "icon": "public/Offerings/Annotated-Blueprint.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 3,
+            "name": "Vigo's Blueprint",
+            "icon": "public/Offerings/Vigo_S-Blueprint.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 4,
+            "name": "Shroud of Union",
+            "icon": "public/Offerings/Shroud-of-Union.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 5,
+            "name": "Vigo's Shroud",
+            "icon": "public/Offerings/Vigo_S-Shroud.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 6,
+            "name": "Shroud of Separation",
+            "icon": "public/Offerings/Shroud-of-Separation.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 7,
+            "name": "Chalk Pouch",
+            "icon": "public/Offerings/Chalk-Pouch.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 8,
+            "name": "Cream Chalk Pouch",
+            "icon": "public/Offerings/Cream-Chalk-Pouch.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 9,
+            "name": "Ivory Chalk Pouch",
+            "icon": "public/Offerings/Ivory-Chalk-Pouch.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 10,
+            "name": "Salt Pouch",
+            "icon": "public/Offerings/Salt-Pouch.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 11,
+            "name": "Black Salt Statuette",
+            "icon": "public/Offerings/Black-Salt-Statuette.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 12,
+            "name": "Vigo's Jar of Salty Lips",
+            "icon": "public/Offerings/Vigo_S-Jar-of-Salty-Lips.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 13,
+            "name": "Petrified Oak",
+            "icon": "public/Offerings/Petrified-Oak.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 14,
+            "name": "Clear Reagent",
+            "icon": "public/Offerings/Clear-Reagent.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 15,
+            "name": "Faint Reagent",
+            "icon": "public/Offerings/Faint-Reagent.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 16,
+            "name": "Hazy Reagent",
+            "icon": "public/Offerings/Hazy-Reagent.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 17,
+            "name": "Murky Reagent",
+            "icon": "public/Offerings/Murky-Reagent.webp",
+            "survivorOffering": true
+        },
+        {
+            "id": 18,
+            "name": "Shiny Coin",
+            "icon": "public/Offerings/Shiny-Coin.webp",
+            "survivorOffering": true
+        }
+    ],
+    "Killer": [
+        {
+            "id": 0,
+            "name": "Bloodied Blueprint",
+            "icon": "public/Offerings/Bloodied-Blueprint.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 1,
+            "name": "Torn Blueprint",
+            "icon": "public/Offerings/Torn-Blueprint.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 2,
+            "name": "Annotated Blueprint",
+            "icon": "public/Offerings/Annotated-Blueprint.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 3,
+            "name": "Vigo's Blueprint",
+            "icon": "public/Offerings/Vigo_S-Blueprint.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 4,
+            "name": "Scratched Coin",
+            "icon": "public/Offerings/Scratched-Coin.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 5,
+            "name": "Cut Coin",
+            "icon": "public/Offerings/Cut-Coin.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 6,
+            "name": "Mouldy Oak",
+            "icon": "public/Offerings/Mouldy-Oak.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 7,
+            "name": "Rotten Oak",
+            "icon": "public/Offerings/Rotten-Oak.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 8,
+            "name": "Putrid Oak",
+            "icon": "public/Offerings/Putrid-Oak.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 9,
+            "name": "Shroud of Vanishing",
+            "icon": "public/Offerings/Shroud-of-Vanishing.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 10,
+            "name": "Clear Reagent",
+            "icon": "public/Offerings/Clear-Reagent.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 11,
+            "name": "Faint Reagent",
+            "icon": "public/Offerings/Faint-Reagent.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 12,
+            "name": "Hazy Reagent",
+            "icon": "public/Offerings/Hazy-Reagent.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 13,
+            "name": "Murky Reagent",
+            "icon": "public/Offerings/Murky-Reagent.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 14,
+            "name": "Cypress Memento Mori",
+            "icon": "public/Offerings/Cypress-Memento-Mori.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 15,
+            "name": "Ivory Memento Mori",
+            "icon": "public/Offerings/Ivory-Memento-Mori.webp",
+            "survivorOffering": false
+        },
+        {
+            "id": 16,
+            "name": "Ebony Memento Mori",
+            "icon": "public/Offerings/Ebony-Memento-Mori.webp",
+            "survivorOffering": false
+        }
+    ]
+}
