@@ -4,8 +4,8 @@ const LANG_KEY = 'dvizhniki_dbd_lang'
 
 export const TRANSLATIONS = {
   ru: {
-    pageTitle: 'движники dbd — турнир по Dead by Daylight',
-    heroTitle: 'движники dbd.',
+    pageTitle: 'турнир',
+    heroTitle: 'ДВИЖНИКИ DBD',
     heroSubtitle:
       'турнир по dead by daylight для команд по 4 игрока включая мана. драфт манов, система 4к5–4к0 и фреш-хуков, живая сетка и баланс dbdranked.',
     heroCtaBracket: 'сетка турнира',
@@ -97,7 +97,7 @@ export const TRANSLATIONS = {
     bracketWait: 'ожидание',
     bracketWinnerOf: (n) => `победитель м${n}`,
     bracketSfWinnerOf: (n) => `победитель 1/2 #${n}`,
-    bracketChampionLabel: 'чемпион движники dbd',
+    bracketChampionLabel: 'чемпион ДВИЖНИКИ DBD',
     bracketChampionTbd: 'определится в финале',
 
     perksHeading: 'перки dbdranked.',
@@ -225,7 +225,7 @@ export const TRANSLATIONS = {
       },
     ],
 
-    footerWord: 'движники',
+    footerWord: 'ДВИЖНИКИ',
     footerTagline1: '4 игрока включая мана.',
     footerTagline2: 'баланс по dbdranked.',
     footerCol1: 'разделы',
@@ -240,8 +240,8 @@ export const TRANSLATIONS = {
   },
 
   en: {
-    pageTitle: 'dvizhniki dbd — Dead by Daylight Tournament',
-    heroTitle: 'dvizhniki dbd.',
+    pageTitle: 'турнир',
+    heroTitle: 'ДВИЖНИКИ DBD',
     heroSubtitle:
       'dead by daylight tournament for 4-player teams (killer included). killer draft, 4k5–4k0 & fresh hooks scoring, live bracket and dbdranked balance.',
     heroCtaBracket: 'bracket',
@@ -333,7 +333,7 @@ export const TRANSLATIONS = {
     bracketWait: 'pending',
     bracketWinnerOf: (n) => `winner m${n}`,
     bracketSfWinnerOf: (n) => `winner sf #${n}`,
-    bracketChampionLabel: 'dvizhniki dbd champion',
+    bracketChampionLabel: 'ДВИЖНИКИ DBD champion',
     bracketChampionTbd: 'tbd in grand final',
 
     perksHeading: 'dbdranked perks.',
@@ -398,7 +398,7 @@ export const TRANSLATIONS = {
     builderAllowedTitle: (n) => `allowed perks (${n})`,
     builderSearch: 'search perk...',
     builderNotFound: 'no perks found.',
-    builderPngTitle: 'DVIZHNIKI DBD',
+    builderPngTitle: 'ДВИЖНИКИ DBD',
     builderPngValid: 'BUILD VALID',
     builderPngBan: 'COMBO BAN',
     builderPngKillerRole: 'KILLER',
@@ -461,7 +461,7 @@ export const TRANSLATIONS = {
       },
     ],
 
-    footerWord: 'dvizhniki',
+    footerWord: 'ДВИЖНИКИ',
     footerTagline1: '4 players including killer.',
     footerTagline2: 'balanced by dbdranked.',
     footerCol1: 'sections',

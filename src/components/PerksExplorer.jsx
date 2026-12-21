@@ -62,7 +62,7 @@ export function PerksExplorer({ lang, t, onToneChange }) {
     computed && tab.startsWith('surv') ? computed.survCombos : computed?.killerCombos || []
 
   return (
-    <section id="perks" className="scroll-mt-16 py-20">
+    <section id="perks" className="scroll-mt-16 py-12 sm:py-20">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="font-dot text-3xl sm:text-5xl text-white lowercase">
@@ -98,20 +98,20 @@ export function PerksExplorer({ lang, t, onToneChange }) {
           {t.perksLoading}
         </div>
       ) : (
-        <div className="mt-10 lane-card p-5 sm:p-7 flex flex-col gap-6">
+        <div className="mt-8 sm:mt-10 lane-card p-4 sm:p-7 flex flex-col gap-5 sm:gap-6">
 
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between pb-6 border-b border-white/[0.08]">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
               {computed.activeKiller.portrait && (
                 <img
                   src={computed.activeKiller.portrait}
                   alt={computed.activeKiller.displayName}
                   referrerPolicy="no-referrer"
-                  className="h-16 w-14 rounded-xl border border-white/12 bg-black object-cover shrink-0"
+                  className="h-14 w-12 sm:h-16 sm:w-14 rounded-xl border border-white/12 bg-black object-cover shrink-0"
                   loading="lazy"
                 />
               )}
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <label className="block text-[11px] text-white/45 lowercase mb-1">
                   {t.perksSelectKiller}
                 </label>
@@ -157,7 +157,7 @@ export function PerksExplorer({ lang, t, onToneChange }) {
           </div>
 
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible no-scrollbar">
               {[
                 {
                   id: 'surv-allowed',
@@ -186,7 +186,7 @@ export function PerksExplorer({ lang, t, onToneChange }) {
                     key={tb.id}
                     type="button"
                     onClick={() => setTab(tb.id)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer lowercase ${
+                    className={`shrink-0 rounded-full px-3.5 py-2 sm:py-1.5 text-xs font-semibold transition-colors cursor-pointer lowercase ${
                       active
                         ? tb.tone === 'ban'
                           ? 'bg-[#e03a48] text-white'
@@ -207,7 +207,7 @@ export function PerksExplorer({ lang, t, onToneChange }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t.perksSearch}
-                className="w-full rounded-full border border-white/14 bg-black/70 py-1.5 pl-8 pr-3.5 text-xs text-white placeholder:text-white/35 outline-none focus:border-white/40"
+                className="w-full rounded-full border border-white/14 bg-black/70 py-2.5 sm:py-1.5 pl-8 pr-3.5 text-xs text-white placeholder:text-white/35 outline-none focus:border-white/40"
               />
             </label>
           </div>
@@ -222,7 +222,7 @@ export function PerksExplorer({ lang, t, onToneChange }) {
                 {activeCombos.map((pair, idx) => (
                   <div
                     key={idx}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#e03a48]/30 bg-black/70 px-3 py-1.5 text-xs text-white"
+                    className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#e03a48]/30 bg-black/70 px-3 py-1.5 text-xs text-white"
                   >
                     {pair.map((p, i) => (
                       <span key={p.id} className="inline-flex items-center gap-1.5">
@@ -248,7 +248,7 @@ export function PerksExplorer({ lang, t, onToneChange }) {
               {t.perksEmpty}
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 max-h-[520px] overflow-y-auto pr-1">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 max-h-[520px] overflow-y-auto pr-1">
               {visiblePerks.map((perk) => {
                 const isBanned = tab.endsWith('banned')
                 return (

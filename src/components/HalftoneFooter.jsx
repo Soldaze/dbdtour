@@ -211,7 +211,7 @@ export function HalftoneFooter({ word = 'движники', t }) {
   return (
     <footer
       ref={footerRef}
-      className="relative z-10 isolate h-[460px] sm:h-[560px] w-full overflow-hidden bg-gradient-to-b from-black via-[#080808] to-[#080808]"
+      className="relative z-10 isolate h-[380px] sm:h-[560px] w-full overflow-hidden bg-gradient-to-b from-black via-[#080808] to-[#080808] pb-[env(safe-area-inset-bottom)]"
     >
       <canvas
         ref={canvasRef}
@@ -222,7 +222,7 @@ export function HalftoneFooter({ word = 'движники', t }) {
       <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 pt-12 sm:pt-14">
         <div className="grid grid-cols-2 sm:grid-cols-[minmax(0,1.25fr)_repeat(3,minmax(0,1fr))] gap-6 text-[12px] tracking-[0.01em] lowercase">
           <div>
-            <div className="font-semibold text-[#e5e5e5]">{word} dbd</div>
+            <div className="font-semibold text-[#e5e5e5] normal-case">{word} DBD</div>
             <p className="mt-2 text-[#e5e5e5]/55 leading-relaxed">
               {t ? t.footerTagline1 : '4 игрока включая мана.'}
               <br />

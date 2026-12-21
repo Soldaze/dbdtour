@@ -18,7 +18,7 @@ import { TOURNAMENT_INFO } from './data/tournamentData'
 function LangSwitcher({ lang, setLang }) {
   return (
     <div
-      className="fixed right-4 top-4 z-50 inline-flex items-center rounded-full border border-white/15 bg-black/70 p-0.5 backdrop-blur-md"
+      className="fixed right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] z-50 inline-flex items-center rounded-full border border-white/15 bg-black/75 p-0.5 backdrop-blur-md"
       role="group"
       aria-label="Language"
     >
@@ -29,7 +29,7 @@ function LangSwitcher({ lang, setLang }) {
             key={code}
             type="button"
             onClick={() => setLang(code)}
-            className={`rounded-full px-3 py-1 text-[11px] font-mono font-semibold uppercase transition-colors cursor-pointer ${
+            className={`rounded-full px-3.5 py-2 sm:px-3 sm:py-1 text-[11px] font-mono font-semibold uppercase transition-colors cursor-pointer ${
               active
                 ? 'bg-white text-black'
                 : 'text-white/60 hover:text-white'
@@ -118,7 +118,7 @@ export default function App() {
 
       <AmbientBackdrop />
 
-      <section className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-black px-5 sm:px-6 pb-20 sm:pb-24 pt-12 text-center">
+      <section className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-black px-4 sm:px-6 pb-16 sm:pb-24 pt-20 sm:pt-12 text-center">
         <HeroShaderWave />
         <div
           aria-hidden="true"
@@ -128,7 +128,7 @@ export default function App() {
         <div className="relative z-10 flex max-w-3xl flex-col items-center">
           <h1
             key={lang}
-            className="font-dot text-[clamp(2.1rem,6vw,4.5rem)] leading-[1.08] tracking-[-0.04em] text-white lowercase drop-shadow-[0_2px_18px_rgba(0,0,0,0.85)]"
+            className="font-dot text-[clamp(2.1rem,6vw,4.5rem)] leading-[1.08] tracking-[-0.04em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.85)]"
           >
             {t.heroTitle.split('').map((ch, idx) => (
               <span
@@ -150,17 +150,17 @@ export default function App() {
 
           <div
             style={{ animationDelay: '460ms' }}
-            className="hero-stagger mt-8 flex flex-wrap items-center justify-center gap-3"
+            className="hero-stagger mt-8 flex w-full max-w-xs sm:max-w-none flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3"
           >
             <a
               href="#bracket"
-              className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-[#e9e9e9] active:bg-[#d6d6d6] transition-colors lowercase shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-[#e9e9e9] active:bg-[#d6d6d6] transition-colors lowercase shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
             >
               {t.heroCtaBracket}
             </a>
             <a
               href="#perks"
-              className="inline-flex items-center justify-center rounded-full border border-white/22 bg-black/55 backdrop-blur-md px-6 py-3 text-sm font-medium text-white hover:bg-white/[0.14] hover:border-white/35 transition-colors lowercase"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/22 bg-black/55 backdrop-blur-md px-6 py-3 text-sm font-medium text-white hover:bg-white/[0.14] hover:border-white/35 transition-colors lowercase"
             >
               {t.heroCtaPerks}
             </a>
@@ -169,28 +169,28 @@ export default function App() {
           <nav
             aria-label="Quick navigation"
             style={{ animationDelay: '580ms' }}
-            className="hero-stagger mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs sm:text-sm font-medium text-white/75 lowercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
+            className="hero-stagger mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-1 text-xs sm:text-sm font-medium text-white/75 lowercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
           >
-            <a href="#rules" className="hover:text-white transition-colors">
+            <a href="#rules" className="py-2 px-1 hover:text-white transition-colors">
               {t.navRules}
             </a>
-            <a href="#bracket" className="hover:text-white transition-colors">
+            <a href="#bracket" className="py-2 px-1 hover:text-white transition-colors">
               {t.navBracket}
             </a>
-            <a href="#perks" className="hover:text-white transition-colors">
+            <a href="#perks" className="py-2 px-1 hover:text-white transition-colors">
               {t.navPerks}
             </a>
-            <a href="#builds" className="hover:text-white transition-colors">
+            <a href="#builds" className="py-2 px-1 hover:text-white transition-colors">
               {t.navBuilds}
             </a>
           </nav>
         </div>
       </section>
 
-      <div className="relative z-10 w-full overflow-hidden bg-black py-12">
+      <div className="relative z-10 w-full overflow-hidden bg-black py-8 sm:py-12">
         <DitherSwirl />
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10">
-          <section id="rules" className="scroll-mt-16 py-16 flex flex-col gap-8">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-10">
+          <section id="rules" className="scroll-mt-16 py-12 sm:py-16 flex flex-col gap-6 sm:gap-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2 className="font-dot text-3xl sm:text-5xl text-white lowercase">
@@ -215,7 +215,7 @@ export default function App() {
               {t.rounds.map((round) => (
                 <article
                   key={round.id}
-                  className={`lane-card p-6 flex flex-col justify-between gap-5 ${
+                  className={`lane-card p-4 sm:p-6 flex flex-col justify-between gap-5 ${
                     round.id === 'r3' ? 'border-[#e03a48]/30' : ''
                   }`}
                 >
@@ -252,7 +252,7 @@ export default function App() {
                         {round.games.map((g) => (
                           <div
                             key={g.n}
-                            className="lane-inset px-3 py-2.5 flex items-center justify-between gap-2"
+                            className="lane-inset px-3 py-2.5 flex flex-wrap items-center justify-between gap-2"
                           >
                             <span className="text-[11px] font-mono text-white/45 lowercase shrink-0">
                               {t.rulesGame(g.n)}
@@ -277,7 +277,7 @@ export default function App() {
                               </div>
                             )}
                             <DraftRow draft={step.draft} />
-                            <div className="lane-inset px-3 py-2.5 flex items-center justify-between gap-2">
+                            <div className="lane-inset px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
                               <span className="text-[11px] font-mono text-white/45 lowercase shrink-0">
                                 {t.rulesGame(step.game.n)}
                               </span>
@@ -297,7 +297,7 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-              <div className="lg:col-span-5 lane-card p-6 sm:p-7 flex flex-col">
+              <div className="lg:col-span-5 lane-card p-4 sm:p-7 flex flex-col">
                 <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
                   <h3 className="inline-flex items-center gap-2.5 text-base font-semibold text-white lowercase">
                     <img
@@ -353,7 +353,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-7 lane-card p-6 sm:p-7 flex flex-col justify-between gap-5">
+              <div className="lg:col-span-7 lane-card p-4 sm:p-7 flex flex-col justify-between gap-5">
                 <div>
                   <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
                     <h3 className="inline-flex items-center gap-2.5 text-base font-semibold text-white lowercase">
@@ -425,7 +425,7 @@ export default function App() {
 
       <div className="relative z-10 w-full overflow-hidden bg-black">
         <AnimatedDotGrid />
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-10">
           <ScrollReveal>
             <BracketSection
               bracket={bracket}
@@ -445,7 +445,7 @@ export default function App() {
           data-tone={perksTone}
           className="reflected-light-field pointer-events-none absolute inset-0 z-0"
         />
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-10">
           <ScrollReveal>
             <PerksExplorer lang={lang} t={t} onToneChange={setPerksTone} />
           </ScrollReveal>
@@ -454,7 +454,7 @@ export default function App() {
 
       <div className="relative z-10 w-full overflow-hidden bg-black">
         <HorizonShader />
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-10">
           <ScrollReveal>
             <BuildCreator lang={lang} t={t} />
           </ScrollReveal>

@@ -4,6 +4,10 @@ import { WORKER_API_URL } from '../config'
 
 const BRACKET_KEY = 'dvizhniki_dbd_bracket_persistent'
 
+function isValidScore(v) {
+  return v === '' || typeof v === 'string' || (typeof v === 'number' && Number.isFinite(v))
+}
+
 function isValidBracket(b) {
   return Boolean(
     b &&
@@ -15,14 +19,18 @@ function isValidBracket(b) {
           typeof m === 'object' &&
           typeof m.teamA === 'string' &&
           typeof m.teamB === 'string' &&
-          (m.scoreA === '' || typeof m.scoreA === 'string' || typeof m.scoreA === 'number') &&
-          (m.scoreB === '' || typeof m.scoreB === 'string' || typeof m.scoreB === 'number')
+          isValidScore(m.scoreA) &&
+          isValidScore(m.scoreB)
       ) &&
       Array.isArray(b.sf) &&
       b.sf.length === 2 &&
-      b.sf.every((m) => m && typeof m === 'object') &&
+      b.sf.every(
+        (m) => m && typeof m === 'object' && isValidScore(m.scoreA) && isValidScore(m.scoreB)
+      ) &&
       b.final &&
-      typeof b.final === 'object'
+      typeof b.final === 'object' &&
+      isValidScore(b.final.scoreA) &&
+      isValidScore(b.final.scoreB)
   )
 }
 

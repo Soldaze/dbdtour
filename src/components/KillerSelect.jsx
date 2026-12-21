@@ -66,7 +66,7 @@ export function KillerSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         className={`flex w-full items-center justify-between gap-2 rounded-xl border border-white/16 bg-black/80 text-left text-white outline-none hover:border-white/35 focus:border-white/50 transition-colors cursor-pointer ${
-          compact ? 'px-3 py-2 text-xs font-semibold' : 'min-w-[220px] px-3.5 py-2 text-sm font-semibold'
+          compact ? 'px-3 py-2.5 sm:py-2 text-xs font-semibold' : 'min-w-0 sm:min-w-[220px] px-3.5 py-2.5 sm:py-2 text-sm font-semibold'
         }`}
       >
         <span className="truncate">{selected?.displayName || value}</span>
@@ -78,7 +78,7 @@ export function KillerSelect({
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 min-w-[240px] overflow-hidden rounded-2xl border border-white/16 bg-[#0b0b0e] shadow-[0_18px_48px_rgba(0,0,0,0.85)]">
+        <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 min-w-0 sm:min-w-[240px] w-full overflow-hidden rounded-2xl border border-white/16 bg-[#0b0b0e] shadow-[0_18px_48px_rgba(0,0,0,0.85)]">
           <div className="border-b border-white/[0.08] p-2">
             <div className="relative flex items-center">
               <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-white/40" />
@@ -117,7 +117,7 @@ export function KillerSelect({
                       role="option"
                       aria-selected={isSelected}
                       onClick={() => choose(k.name)}
-                      className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-2.5 py-1.5 text-left transition-colors cursor-pointer ${
+                      className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-2.5 py-2.5 sm:py-1.5 text-left transition-colors cursor-pointer ${
                         isSelected
                           ? 'bg-white/[0.11] text-white'
                           : 'text-white/80 hover:bg-white/[0.06] hover:text-white'

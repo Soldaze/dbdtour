@@ -22,7 +22,9 @@ const EMPTY_LOG = () => ({
 function loadLogs() {
   try {
     const raw = localStorage.getItem(LOGS_STORAGE_KEY)
-    return raw ? JSON.parse(raw) : {}
+    if (!raw) return {}
+    const parsed = JSON.parse(raw)
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}
   } catch {
     return {}
   }
@@ -82,7 +84,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
           <button
             type="button"
             onClick={() => setField({ mode: value.mode === '4k' ? '' : '4k' })}
-            className={`rounded-md py-1 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`rounded-md py-2 sm:py-1 text-xs font-semibold transition-colors cursor-pointer ${
               value.mode === '4k'
                 ? 'bg-[#e03a48] text-white'
                 : 'text-white/55 hover:text-white'
@@ -93,7 +95,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
           <button
             type="button"
             onClick={() => setField({ mode: value.mode === 'hooks' ? '' : 'hooks' })}
-            className={`rounded-md py-1 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`rounded-md py-2 sm:py-1 text-xs font-semibold transition-colors cursor-pointer ${
               value.mode === 'hooks'
                 ? 'bg-[#53b888] text-black'
                 : 'text-white/55 hover:text-white'
@@ -105,7 +107,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
       </div>
 
       {value.mode === '4k' && (
-        <div className="grid grid-cols-6 gap-1.5">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
           {FOUR_K_OPTIONS.map((opt) => {
             const active = value.fourK === opt
             return (
@@ -113,7 +115,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
                 key={opt}
                 type="button"
                 onClick={() => setField({ fourK: opt })}
-                className={`rounded-lg border py-1.5 font-mono-num text-xs font-semibold transition-colors cursor-pointer ${
+                className={`rounded-lg border py-2.5 sm:py-1.5 font-mono-num text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'border-[#e03a48] bg-[#e03a48] text-white'
                     : 'border-white/12 bg-white/[0.03] text-white/65 hover:border-white/30 hover:text-white'
@@ -137,7 +139,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
                   const h = Math.max(0, (Number(value.hooks) || 0) - 1)
                   setField({ hooks: h, fresh: Math.min(value.fresh, h) })
                 }}
-                className="px-2.5 py-2 text-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
+                className="px-3 py-2.5 sm:px-2.5 sm:py-2 text-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 <Minus className="h-3 w-3" />
               </button>
@@ -158,7 +160,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
                   const h = Math.min(12, (Number(value.hooks) || 0) + 1)
                   setField({ hooks: h, fresh: Math.min(value.fresh, h) })
                 }}
-                className="px-2.5 py-2 text-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
+                className="px-3 py-2.5 sm:px-2.5 sm:py-2 text-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 <Plus className="h-3 w-3" />
               </button>
@@ -173,7 +175,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
                   const f = Math.max(0, (Number(value.fresh) || 0) - 1)
                   setField({ fresh: f })
                 }}
-                className="px-2.5 py-2 text-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
+                className="px-3 py-2.5 sm:px-2.5 sm:py-2 text-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 <Minus className="h-3 w-3" />
               </button>
@@ -194,7 +196,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
                   const f = Math.min(value.hooks, (Number(value.fresh) || 0) + 1)
                   setField({ fresh: f })
                 }}
-                className="px-2.5 py-2 text-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
+                className="px-3 py-2.5 sm:px-2.5 sm:py-2 text-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
               >
                 <Plus className="h-3 w-3" />
               </button>
@@ -506,11 +508,11 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
               <strong className="text-white">{overallWinner}</strong>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full sm:w-auto flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-white hover:bg-white/[0.1] cursor-pointer lowercase"
+                className="inline-flex min-h-[42px] sm:min-h-0 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-white hover:bg-white/[0.1] cursor-pointer lowercase"
               >
                 {copied ? (
                   <>
@@ -528,7 +530,7 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
               <button
                 type="button"
                 onClick={handleApply}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-black hover:bg-white/90 cursor-pointer lowercase"
+                className="inline-flex min-h-[42px] sm:min-h-0 items-center justify-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-black hover:bg-white/90 cursor-pointer lowercase"
               >
                 внести счёт {winsA} : {winsB} в сетку
                 <ArrowUpRight className="h-3.5 w-3.5" />

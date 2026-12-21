@@ -189,7 +189,7 @@ export function AdminPage({
   }
 
   return (
-    <div className="min-h-screen bg-black text-white px-5 sm:px-10 py-10">
+    <div className="min-h-screen bg-black text-white px-4 sm:px-10 py-6 sm:py-10 pb-[max(2rem,env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/[0.08]">
           <div>
@@ -274,7 +274,7 @@ export function AdminPage({
                     onResetBracket()
                     setHasUnsaved(true)
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-white/[0.03] px-4 py-2 text-xs text-white/70 hover:text-white cursor-pointer lowercase"
+                  className="inline-flex min-h-[42px] sm:min-h-0 items-center gap-1.5 rounded-full border border-white/14 bg-white/[0.03] px-4 py-2 text-xs text-white/70 hover:text-white cursor-pointer lowercase"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   сбросить
@@ -283,7 +283,7 @@ export function AdminPage({
                   type="button"
                   onClick={handlePublish}
                   disabled={saving}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all cursor-pointer lowercase disabled:opacity-50 ${
+                  className={`inline-flex min-h-[42px] sm:min-h-0 items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all cursor-pointer lowercase disabled:opacity-50 ${
                     hasUnsaved
                       ? 'bg-[#53b888] text-black hover:bg-[#66c99a] shadow-[0_0_24px_rgba(83,184,136,0.35)]'
                       : 'bg-white text-black hover:bg-white/90'

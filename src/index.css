@@ -32,6 +32,19 @@
     min-height: 100vh;
     background-color: #000000;
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   ::-webkit-scrollbar {
@@ -53,6 +66,15 @@
     outline: 2px solid #ffffff;
     outline-offset: 2px;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .font-dot {
@@ -177,6 +199,12 @@
   filter: blur(110px);
   will-change: transform;
   mix-blend-mode: screen;
+}
+
+@media (max-width: 639px) {
+  .ambient-orb {
+    filter: blur(72px);
+  }
 }
 
 @property --scene-key {

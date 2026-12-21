@@ -61,11 +61,13 @@ function comboKey(pair) {
 }
 
 export function getBbdImgUrl(relativePath, { forCanvas = false } = {}) {
-  if (!relativePath) return null
+  if (!relativePath || typeof relativePath !== 'string') return null
+  if (relativePath.includes('..') || /^[a-z]+:/i.test(relativePath)) return null
+  const clean = relativePath.replace(/^\/+/, '')
   if (forCanvas && WORKER_API_URL) {
-    return `${WORKER_API_URL}/api/bbd-img?path=${encodeURIComponent(relativePath)}`
+    return `${WORKER_API_URL}/api/bbd-img?path=${encodeURIComponent(clean)}`
   }
-  return `${BBD_BASE}${relativePath}`
+  return `${BBD_BASE}${clean}`
 }
 
 export function resolveKillerBalance(data, selectedKillerName, lang = 'ru') {

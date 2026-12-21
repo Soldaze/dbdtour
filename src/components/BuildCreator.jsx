@@ -1351,7 +1351,7 @@ export function BuildCreator({ lang, t }) {
   }, [computed, side, t, currentSurvAllowedAddons])
 
   return (
-    <section id="builds" className="scroll-mt-16 py-20 pb-28">
+    <section id="builds" className="scroll-mt-16 py-12 sm:py-20 pb-20 sm:pb-28">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="font-dot text-3xl sm:text-5xl text-white lowercase">
@@ -1385,7 +1385,7 @@ export function BuildCreator({ lang, t }) {
           }`}
         >
           <div
-            className={`min-w-0 lane-card p-5 sm:p-6 flex flex-col gap-4 builder-spring-panel ${
+            className={`min-w-0 lane-card p-4 sm:p-6 flex flex-col gap-4 builder-spring-panel ${
               side === 'survivor' ? 'lg:h-[940px]' : 'lg:h-[680px]'
             }`}
           >
@@ -1398,7 +1398,7 @@ export function BuildCreator({ lang, t }) {
                   key={s.id}
                   type="button"
                   onClick={() => switchSide(s.id)}
-                  className={`rounded-full py-2 text-xs font-semibold transition-colors cursor-pointer lowercase ${
+                  className={`min-h-[40px] sm:min-h-0 rounded-full py-2 text-xs font-semibold transition-colors cursor-pointer lowercase ${
                     side === s.id
                       ? s.id === 'killer'
                         ? 'bg-[#e03a48] text-white'
@@ -1518,7 +1518,7 @@ export function BuildCreator({ lang, t }) {
                         >
                           {perk ? (
                             <>
-                              <span className="absolute right-1.5 top-1.5 hidden group-hover:flex h-4 w-4 items-center justify-center rounded-full bg-black/85 text-white/75">
+                              <span className="absolute right-1.5 top-1.5 flex sm:hidden sm:group-hover:flex h-4 w-4 items-center justify-center rounded-full bg-black/85 text-white/75">
                                 <X className="h-3 w-3" />
                               </span>
                               <img
@@ -1590,7 +1590,7 @@ export function BuildCreator({ lang, t }) {
                             >
                               {addon ? (
                                 <>
-                                  <span className="absolute right-1 top-1 hidden group-hover:flex h-3.5 w-3.5 items-center justify-center rounded-full bg-black/85 text-white/75">
+                                  <span className="absolute right-1 top-1 flex sm:hidden sm:group-hover:flex h-3.5 w-3.5 items-center justify-center rounded-full bg-black/85 text-white/75">
                                     <X className="h-2.5 w-2.5" />
                                   </span>
                                   <img
@@ -1638,7 +1638,7 @@ export function BuildCreator({ lang, t }) {
                       >
                         {killerOffering ? (
                           <>
-                            <span className="absolute right-1.5 top-1.5 hidden group-hover:flex h-4 w-4 items-center justify-center rounded-full bg-black/85 text-white/75">
+                            <span className="absolute right-1.5 top-1.5 flex sm:hidden sm:group-hover:flex h-4 w-4 items-center justify-center rounded-full bg-black/85 text-white/75">
                               <X className="h-2.5 w-2.5" />
                             </span>
                             <img
@@ -1743,7 +1743,7 @@ export function BuildCreator({ lang, t }) {
                                 >
                                   {perk ? (
                                     <>
-                                      <span className="absolute right-0.5 top-0.5 hidden group-hover:flex h-3.5 w-3.5 items-center justify-center rounded-full bg-black/85 text-white/75">
+                                      <span className="absolute right-0.5 top-0.5 flex sm:hidden sm:group-hover:flex h-3.5 w-3.5 items-center justify-center rounded-full bg-black/85 text-white/75">
                                         <X className="h-2.5 w-2.5" />
                                       </span>
                                       <img
@@ -1794,7 +1794,7 @@ export function BuildCreator({ lang, t }) {
                             >
                               {surv.item ? (
                                 <>
-                                  <span className="absolute right-0.5 top-0.5 hidden group-hover:flex h-3 w-3 items-center justify-center rounded-full bg-black/85 text-white/75">
+                                  <span className="absolute right-0.5 top-0.5 flex sm:hidden sm:group-hover:flex h-3 w-3 items-center justify-center rounded-full bg-black/85 text-white/75">
                                     <X className="h-2 w-2" />
                                   </span>
                                   <img
@@ -1856,7 +1856,7 @@ export function BuildCreator({ lang, t }) {
                                 >
                                   {addon ? (
                                     <>
-                                      <span className="absolute right-0.5 top-0.5 hidden group-hover:flex h-3 w-3 items-center justify-center rounded-full bg-black/85 text-white/75">
+                                      <span className="absolute right-0.5 top-0.5 flex sm:hidden sm:group-hover:flex h-3 w-3 items-center justify-center rounded-full bg-black/85 text-white/75">
                                         <X className="h-2 w-2" />
                                       </span>
                                       <img
@@ -1901,7 +1901,7 @@ export function BuildCreator({ lang, t }) {
                             >
                               {surv.offering ? (
                                 <>
-                                  <span className="absolute right-0.5 top-0.5 hidden group-hover:flex h-3 w-3 items-center justify-center rounded-full bg-black/85 text-white/75">
+                                  <span className="absolute right-0.5 top-0.5 flex sm:hidden sm:group-hover:flex h-3 w-3 items-center justify-center rounded-full bg-black/85 text-white/75">
                                     <X className="h-2 w-2" />
                                   </span>
                                   <img
@@ -1976,7 +1976,7 @@ export function BuildCreator({ lang, t }) {
                           >
                             {perk ? (
                               <>
-                                <span className="absolute right-0.5 top-0.5 hidden group-hover:flex h-3.5 w-3.5 items-center justify-center rounded-full bg-black/85 text-white/75">
+                                <span className="absolute right-0.5 top-0.5 flex sm:hidden sm:group-hover:flex h-3.5 w-3.5 items-center justify-center rounded-full bg-black/85 text-white/75">
                                   <X className="h-2.5 w-2.5" />
                                 </span>
                                 <img
@@ -2059,12 +2059,12 @@ export function BuildCreator({ lang, t }) {
           </div>
 
           <div
-            className={`min-w-0 lane-card p-5 sm:p-6 flex flex-col gap-4 builder-spring-panel ${
+            className={`min-w-0 lane-card p-4 sm:p-6 flex flex-col gap-4 builder-spring-panel ${
               side === 'survivor' ? 'lg:h-[940px]' : 'lg:h-[680px]'
             }`}
           >
             <div className="flex flex-col gap-3 shrink-0">
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible no-scrollbar">
                 {pickerTabs.map((tab) => {
                   const active = pickerTab === tab.id
                   return (
@@ -2078,7 +2078,7 @@ export function BuildCreator({ lang, t }) {
                           setActiveSurvIdx(0)
                         }
                       }}
-                      className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer lowercase ${
+                      className={`shrink-0 rounded-full px-3 py-2 sm:py-1.5 text-xs font-semibold transition-colors cursor-pointer lowercase ${
                         active
                           ? 'bg-white text-black'
                           : 'border border-white/12 bg-white/[0.03] text-white/65 hover:text-white'
@@ -2106,7 +2106,7 @@ export function BuildCreator({ lang, t }) {
                         ? 'search...'
                         : 'поиск...'
                   }
-                  className="w-full rounded-full border border-white/14 bg-black/70 py-1.5 pl-8 pr-3.5 text-xs text-white placeholder:text-white/35 outline-none focus:border-white/40"
+                  className="w-full rounded-full border border-white/14 bg-black/70 py-2.5 sm:py-1.5 pl-8 pr-3.5 text-xs text-white placeholder:text-white/35 outline-none focus:border-white/40"
                 />
               </label>
             </div>
@@ -2135,8 +2135,8 @@ export function BuildCreator({ lang, t }) {
               <div
                 className={`grid gap-2 content-start flex-1 min-h-0 max-h-[460px] lg:max-h-none overflow-y-auto pr-1 ${
                   side === 'survivor'
-                    ? 'grid-cols-2 sm:grid-cols-2 xl:grid-cols-2'
-                    : 'grid-cols-2 sm:grid-cols-3'
+                    ? 'grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-2 xl:grid-cols-2'
+                    : 'grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3'
                 }`}
               >
                 {pickerTab === 'perks' &&
