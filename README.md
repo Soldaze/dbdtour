@@ -1,14 +1,46 @@
-# Движники DBD
+<div align="center">
 
-Сайт турнира по Dead by Daylight (4 игрока в команде включая мана, правила **DBDRANKED**).
+# ДВИЖНИКИ DBD
+
+Сайт турнира по **Dead by Daylight** для команд по 4 игрока (включая мана) по правилам **DBDRanked**.
+
+![Превью сайта ДВИЖНИКИ DBD](docs/preview.jpg)
+
+</div>
+
+## Возможности
+
+- **Правила и регламент** — драфт маньяков, порядок каток по конам (1–2 основной + 3-й при ничьей), система оценки `4к5–4к0` и повешения / фреш-хуки.
+- **Живая турнирная сетка** — синхронизация с Cloudflare Worker + KV и обновление в реальном времени.
+- **Перки DBDRanked** — актуальные разрешённые и забаненные перки, комбо-баны и требуемые карты по каждому маньяку.
+- **Конструктор билдов** — сборка лодаутов для мана и команды выживших (с пулом замены) и экспорт готовой карточки в PNG.
+- **Админка (`#admin`)** — управление сеткой, протокол каток с автоподсчётом победителя и защищённой публикацией по токену.
+- **RU / EN и адаптив** — переключение языка на лету и корректное отображение на телефонах и десктопах.
+
+## Стек
+
+- React 18 + Vite 6 + Tailwind CSS v4
+- `@paper-design/shaders-react`, `lucide-react`
+- Cloudflare Worker + KV (хранение сетки и прокси изображений для PNG-экспорта)
+- GitHub Actions → GitHub Pages
 
 ## Локальный запуск
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Обновление контента
-- Все правила, тиры, баны и билды: `src/data/tournamentData.js`
-- Картинки и скрины с `balancedbydaylight.com/balance-checker`: папка `public/images/`
-- Деплой на GitHub Pages: `.github/workflows/deploy.yml` (Settings → Pages → GitHub Actions)
+Сборка продакшн-версии:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Настройка и деплой
+
+- `src/config.js` — URL Cloudflare Worker (`VITE_API_URL`)
+- `src/i18n.js` — тексты и локализация (RU / EN)
+- `public/data/` — данные пресета DBDRanked и русская локализация (`ru-localization.json`)
+- `.github/workflows/deploy.yml` — автоматический деплой на GitHub Pages (`Settings → Pages → GitHub Actions`)

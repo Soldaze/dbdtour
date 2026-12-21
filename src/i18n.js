@@ -4,7 +4,7 @@ const LANG_KEY = 'dvizhniki_dbd_lang'
 
 export const TRANSLATIONS = {
   ru: {
-    pageTitle: 'турнир',
+    pageTitle: 'турнир Dead By Daylight',
     heroTitle: 'ДВИЖНИКИ DBD',
     heroSubtitle:
       'турнир по dead by daylight для команд по 4 игрока включая мана. драфт манов, система 4к5–4к0 и фреш-хуков, живая сетка и баланс dbdranked.',
@@ -240,7 +240,7 @@ export const TRANSLATIONS = {
   },
 
   en: {
-    pageTitle: 'турнир',
+    pageTitle: 'tournament Dead by Daylight',
     heroTitle: 'ДВИЖНИКИ DBD',
     heroSubtitle:
       'dead by daylight tournament for 4-player teams (killer included). killer draft, 4k5–4k0 & fresh hooks scoring, live bracket and dbdranked balance.',
