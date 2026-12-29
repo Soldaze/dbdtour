@@ -7,6 +7,8 @@ export const TOURNAMENT_INFO = {
   },
 }
 
+export const BRACKET_TEAM_COUNT = 4
+
 export const INITIAL_BRACKET = {
   qf: [
     { id: 'qf-1', seedA: 1, seedB: 8, teamA: 'Команда 1', teamB: 'Команда 2', scoreA: '', scoreB: '' },

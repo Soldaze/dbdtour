@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { TOURNAMENT_INFO } from '../data/tournamentData'
 
 export function HalftoneFooter({ word = 'движники', t }) {
   const footerRef = useRef(null)
@@ -19,14 +18,33 @@ export function HalftoneFooter({ word = 'движники', t }) {
     let height = 0
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
     let dots = []
+    let pulses = []
     let rafId = 0
     let isRunning = false
+    let inView = true
 
     const pointer = {
       x: -9999,
       y: -9999,
       active: false,
     }
+
+    const noiseCanvas = document.createElement('canvas')
+    noiseCanvas.width = 256
+    noiseCanvas.height = 256
+    const nctx = noiseCanvas.getContext('2d')
+    if (nctx) {
+      const nData = nctx.createImageData(256, 256)
+      for (let i = 0; i < nData.data.length; i += 4) {
+        const v = Math.random() * 255
+        nData.data[i] = v
+        nData.data[i + 1] = v
+        nData.data[i + 2] = v
+        nData.data[i + 3] = 255
+      }
+      nctx.putImageData(nData, 0, 0)
+    }
+    const noisePattern = ctx.createPattern(noiseCanvas, 'repeat')
 
     const buildDots = () => {
       const rect = footer.getBoundingClientRect()
@@ -62,8 +80,8 @@ export function HalftoneFooter({ word = 'движники', t }) {
       octx.fillText(word, width / 2, baselineY)
 
       const imgData = octx.getImageData(0, 0, width, height).data
-      const step = width < 640 ? 5 : width < 1100 ? 6 : 7
-      const maxRadius = step * 0.43
+      const step = width < 640 ? 3 : 4
+      const maxRadius = step * 0.45
 
       const nextDots = []
       const startY = Math.max(0, Math.floor(height * 0.34))
@@ -81,7 +99,7 @@ export function HalftoneFooter({ word = 'движники', t }) {
               y,
               vx: 0,
               vy: 0,
-              baseR: Math.max(0.85, norm * maxRadius),
+              baseR: Math.max(0.75, Math.sqrt(norm) * maxRadius),
               heat: 0,
             })
           }
@@ -93,12 +111,17 @@ export function HalftoneFooter({ word = 'движники', t }) {
     }
 
     const drawFrame = (staticOnly = false) => {
+      const now = performance.now()
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, width, height)
 
-      const interactRadius = width < 640 ? 82 : 120
+      pulses = pulses.filter((p) => now - p.t0 < 900)
+      const interactRadius = width < 640 ? 80 : 110
       const radiusSq = interactRadius * interactRadius
-      let stillMoving = false
+      let stillMoving = pulses.length > 0
+
+      const idlePath = new Path2D()
+      let hasIdle = false
 
       for (let i = 0; i < dots.length; i++) {
         const d = dots[i]
@@ -111,21 +134,40 @@ export function HalftoneFooter({ word = 'движники', t }) {
 
             if (distSq < radiusSq && distSq > 0.01) {
               const dist = Math.sqrt(distSq)
-              const force = (1 - dist / interactRadius)
-              const push = force * force * 18
+              const force = 1 - dist / interactRadius
+              const push = force * force * 16
               d.vx += (dx / dist) * push
               d.vy += (dy / dist) * push
-              d.heat = Math.min(1, d.heat + force * 0.42)
+              d.heat = Math.min(1, d.heat + force * 0.38)
             }
           }
 
-          d.vx += (d.ox - d.x) * 0.11
-          d.vy += (d.oy - d.y) * 0.11
-          d.vx *= 0.78
-          d.vy *= 0.78
+          for (let pIdx = 0; pIdx < pulses.length; pIdx++) {
+            const p = pulses[pIdx]
+            const age = now - p.t0
+            const ringR = age * 0.9
+            const dx = d.x - p.x
+            const dy = d.y - p.y
+            const dist = Math.hypot(dx, dy)
+            const band = 42
+            const diff = Math.abs(dist - ringR)
+            if (diff < band && dist > 0.5) {
+              const fade = (1 - age / 900) * (1 - diff / band)
+              const push = fade * 10
+              d.vx += (dx / dist) * push
+              d.vy += (dy / dist) * push
+              d.heat = Math.min(1, d.heat + fade * 0.48)
+            }
+          }
+
+          d.vx += (d.ox - d.x) * 0.06
+          d.vy += (d.oy - d.y) * 0.06
+          d.vx *= 0.84
+          d.vy *= 0.84
           d.x += d.vx
           d.y += d.vy
-          d.heat *= 0.91
+          const disp = Math.min(1, Math.hypot(d.x - d.ox, d.y - d.oy) / 28)
+          d.heat = Math.max(disp, d.heat * 0.9)
 
           if (
             Math.abs(d.vx) > 0.04 ||
@@ -145,22 +187,37 @@ export function HalftoneFooter({ word = 'движники', t }) {
         }
 
         const h = d.heat
-        if (h > 0.01) {
-          const r = Math.round(229 + (238 - 229) * h)
-          const g = Math.round(229 + (78 - 229) * h)
-          const b = Math.round(229 + (98 - 229) * h)
-          ctx.fillStyle = `rgb(${r},${g},${b})`
-        } else {
-          ctx.fillStyle = '#e5e5e5'
-        }
-
         const radius = d.baseR * (1 + h * 0.14)
-        ctx.beginPath()
-        ctx.arc(d.x, d.y, radius, 0, Math.PI * 2)
-        ctx.fill()
+        if (h > 0.01) {
+          const r = Math.round(229 + (185 - 229) * h)
+          const g = Math.round(229 + (76 - 229) * h)
+          const b = Math.round(229 + (88 - 229) * h)
+          ctx.fillStyle = `rgb(${r},${g},${b})`
+          ctx.beginPath()
+          ctx.arc(d.x, d.y, radius, 0, Math.PI * 2)
+          ctx.fill()
+        } else {
+          idlePath.moveTo(d.x + radius, d.y)
+          idlePath.arc(d.x, d.y, radius, 0, Math.PI * 2)
+          hasIdle = true
+        }
       }
 
-      if (!staticOnly && (stillMoving || pointer.active)) {
+      if (hasIdle) {
+        ctx.fillStyle = '#E5E5E5'
+        ctx.fill(idlePath)
+      }
+
+      if (noisePattern) {
+        ctx.save()
+        ctx.globalCompositeOperation = 'overlay'
+        ctx.globalAlpha = 0.013
+        ctx.fillStyle = noisePattern
+        ctx.fillRect(0, 0, width, height)
+        ctx.restore()
+      }
+
+      if (!staticOnly && inView && (stillMoving || pointer.active)) {
         rafId = requestAnimationFrame(() => drawFrame(false))
       } else {
         isRunning = false
@@ -168,7 +225,7 @@ export function HalftoneFooter({ word = 'движники', t }) {
     }
 
     const startLoop = () => {
-      if (reducedMotion || isRunning) return
+      if (reducedMotion || isRunning || !inView) return
       isRunning = true
       rafId = requestAnimationFrame(() => drawFrame(false))
     }
@@ -186,10 +243,34 @@ export function HalftoneFooter({ word = 'движники', t }) {
       startLoop()
     }
 
+    const onPointerDown = (e) => {
+      if (e.target.closest('a, button')) return
+      const rect = footer.getBoundingClientRect()
+      pulses.push({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+        t0: performance.now(),
+      })
+      startLoop()
+    }
+
     let cancelled = false
     document.fonts.ready.then(() => {
       if (!cancelled) buildDots()
     })
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting
+        if (!inView && rafId) {
+          cancelAnimationFrame(rafId)
+          rafId = 0
+          isRunning = false
+        }
+      },
+      { rootMargin: '120px' }
+    )
+    io.observe(footer)
 
     const ro = new ResizeObserver(() => {
       buildDots()
@@ -198,29 +279,36 @@ export function HalftoneFooter({ word = 'движники', t }) {
 
     footer.addEventListener('pointermove', onPointerMove, { passive: true })
     footer.addEventListener('pointerleave', onPointerLeave)
+    footer.addEventListener('pointerdown', onPointerDown)
 
     return () => {
       cancelled = true
+      io.disconnect()
       ro.disconnect()
       cancelAnimationFrame(rafId)
       footer.removeEventListener('pointermove', onPointerMove)
       footer.removeEventListener('pointerleave', onPointerLeave)
+      footer.removeEventListener('pointerdown', onPointerDown)
     }
   }, [word])
 
   return (
     <footer
       ref={footerRef}
-      className="relative z-10 isolate h-[380px] sm:h-[560px] w-full overflow-hidden bg-gradient-to-b from-black via-[#080808] to-[#080808] pb-[env(safe-area-inset-bottom)]"
+      className="relative z-10 isolate h-[380px] sm:h-[560px] w-full overflow-hidden bg-transparent pb-[env(safe-area-inset-bottom)]"
     >
       <canvas
         ref={canvasRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full"
+        style={{
+          maskImage: 'linear-gradient(to bottom, transparent 0%, black 14%, black 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 14%, black 100%)',
+        }}
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-10 pt-12 sm:pt-14">
-        <div className="grid grid-cols-2 sm:grid-cols-[minmax(0,1.25fr)_repeat(3,minmax(0,1fr))] gap-6 text-[12px] tracking-[0.01em] lowercase">
+        <div className="grid grid-cols-2 sm:grid-cols-[minmax(0,1.25fr)_repeat(3,minmax(0,1fr))] gap-6 text-xs tracking-[0.01em] lowercase">
           <div>
             <div className="font-semibold text-[#e5e5e5] normal-case">{word} DBD</div>
             <p className="mt-2 text-[#e5e5e5]/55 leading-relaxed">

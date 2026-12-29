@@ -1,4 +1,6 @@
 import { Minus, Plus, RefreshCw, RotateCcw, Trophy } from 'lucide-react'
+import { BRACKET_TEAM_COUNT } from '../data/tournamentData'
+import { ScrollReveal } from './ScrollReveal'
 
 export function getBracketWinner(teamA, teamB, scoreA, scoreB) {
   const a = parseFloat(scoreA)
@@ -69,7 +71,7 @@ export function MatchNode({
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border transition-all ${
+      className={`overflow-hidden rounded-2xl border transition-[border-color,background-color,box-shadow] ${
         isFinal
           ? 'border-[#e03a48]/55 bg-[#110b0d]/95 shadow-[0_0_40px_rgba(224,58,72,0.14)]'
           : winner && editable
@@ -77,12 +79,12 @@ export function MatchNode({
             : 'border-white/[0.10] bg-[#0b0b0d]/95 hover:border-white/[0.22]'
       }`}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-white/[0.025] px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-white/45">
+      <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-white/[0.025] px-3 py-1.5 text-xs text-white/55 lowercase">
         <span>{matchLabel}</span>
         <div className="flex items-center gap-2">
           {winner ? (
             <span className="inline-flex items-center gap-1 text-[#8ae0b5]">
-              <Trophy className="h-2.5 w-2.5" />
+              <Trophy className="h-3 w-3" />
               {doneLabel}
             </span>
           ) : (
@@ -95,7 +97,7 @@ export function MatchNode({
               title="сбросить счёт матча"
               className="rounded p-0.5 text-white/40 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
-              <RotateCcw className="h-2.5 w-2.5" />
+              <RotateCcw className="h-3 w-3" />
             </button>
           )}
         </div>
@@ -104,7 +106,7 @@ export function MatchNode({
       <div className={rowClass(aWon, bWon)}>
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {seedA != null && (
-            <span className="w-4 text-center font-mono text-[10px] text-white/35 shrink-0">
+            <span className="w-4 text-center font-mono-num text-xs text-white/40 shrink-0">
               {seedA}
             </span>
           )}
@@ -120,7 +122,7 @@ export function MatchNode({
               className="min-w-0 flex-1 bg-transparent text-xs font-medium text-white outline-none border-b border-white/15 focus:border-white/60"
             />
           ) : (
-            <span className={`truncate text-xs ${aWon ? 'font-semibold text-white' : ''}`}>
+            <span className={`truncate text-sm ${aWon ? 'font-semibold text-white' : ''}`}>
               {teamA || 'TBD'}
             </span>
           )}
@@ -145,7 +147,7 @@ export function MatchNode({
                 const v = e.target.value.replace(/[^\d.]/g, '')
                 if (v === '' || /^\d{1,3}(\.\d{0,2})?$/.test(v)) onChangeScoreA(v)
               }}
-              placeholder="—"
+              placeholder="-"
               className="w-9 sm:w-8 bg-transparent py-1 sm:py-0.5 text-center font-mono-num text-xs font-semibold text-white outline-none"
             />
             <button
@@ -163,7 +165,7 @@ export function MatchNode({
               aWon ? 'bg-[#53b888] text-black' : 'bg-white/[0.05] text-white/80'
             }`}
           >
-            {scoreA !== '' ? scoreA : '—'}
+            {scoreA !== '' ? scoreA : '-'}
           </span>
         )}
       </div>
@@ -173,7 +175,7 @@ export function MatchNode({
       <div className={rowClass(bWon, aWon)}>
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {seedB != null && (
-            <span className="w-4 text-center font-mono text-[10px] text-white/35 shrink-0">
+            <span className="w-4 text-center font-mono-num text-xs text-white/40 shrink-0">
               {seedB}
             </span>
           )}
@@ -189,7 +191,7 @@ export function MatchNode({
               className="min-w-0 flex-1 bg-transparent text-xs font-medium text-white outline-none border-b border-white/15 focus:border-white/60"
             />
           ) : (
-            <span className={`truncate text-xs ${bWon ? 'font-semibold text-white' : ''}`}>
+            <span className={`truncate text-sm ${bWon ? 'font-semibold text-white' : ''}`}>
               {teamB || 'TBD'}
             </span>
           )}
@@ -214,7 +216,7 @@ export function MatchNode({
                 const v = e.target.value.replace(/[^\d.]/g, '')
                 if (v === '' || /^\d{1,3}(\.\d{0,2})?$/.test(v)) onChangeScoreB(v)
               }}
-              placeholder="—"
+              placeholder="-"
               className="w-9 sm:w-8 bg-transparent py-1 sm:py-0.5 text-center font-mono-num text-xs font-semibold text-white outline-none"
             />
             <button
@@ -232,21 +234,21 @@ export function MatchNode({
               bWon ? 'bg-[#53b888] text-black' : 'bg-white/[0.05] text-white/80'
             }`}
           >
-            {scoreB !== '' ? scoreB : '—'}
+            {scoreB !== '' ? scoreB : '-'}
           </span>
         )}
       </div>
 
       {editable && onSetScores && (
         <div className="border-t border-white/[0.07] bg-white/[0.02] px-2.5 py-2 flex flex-col gap-1.5">
-          <span className="text-[9px] font-mono uppercase tracking-wider text-white/40">
+          <span className="text-xs text-white/45 lowercase">
             выбрать победителя
           </span>
           <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
               onClick={() => pickWinner('A')}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2.5 sm:py-1.5 text-[11px] font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2.5 sm:py-1.5 text-xs font-semibold transition-[border-color,background-color,color,box-shadow] cursor-pointer ${
                 aWon
                   ? 'border-[#53b888] bg-[#53b888] text-black shadow-[0_0_16px_rgba(83,184,136,0.3)]'
                   : 'border-white/12 bg-black/55 text-white/75 hover:border-[#53b888]/50 hover:bg-[#53b888]/10 hover:text-white'
@@ -258,7 +260,7 @@ export function MatchNode({
             <button
               type="button"
               onClick={() => pickWinner('B')}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2.5 sm:py-1.5 text-[11px] font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2.5 sm:py-1.5 text-xs font-semibold transition-[border-color,background-color,color,box-shadow] cursor-pointer ${
                 bWon
                   ? 'border-[#53b888] bg-[#53b888] text-black shadow-[0_0_16px_rgba(83,184,136,0.3)]'
                   : 'border-white/12 bg-black/55 text-white/75 hover:border-[#53b888]/50 hover:bg-[#53b888]/10 hover:text-white'
@@ -297,19 +299,29 @@ function BracketConnector({ heightClass = 'h-full' }) {
 export function BracketTree({
   bracket,
   editable = false,
+  teamCount = BRACKET_TEAM_COUNT,
   onUpdateQf,
   onUpdateSf,
   onUpdateFinal,
   onSetMatchScores,
   t,
 }) {
+  const isFourTeams = teamCount === 4
   const qfWinners = bracket.qf.map((m) =>
     getBracketWinner(m.teamA, m.teamB, m.scoreA, m.scoreB)
   )
-  const sf1TeamA = qfWinners[0] || (t ? t.bracketWinnerOf(1) : 'победитель м1')
-  const sf1TeamB = qfWinners[1] || (t ? t.bracketWinnerOf(2) : 'победитель м2')
-  const sf2TeamA = qfWinners[2] || (t ? t.bracketWinnerOf(3) : 'победитель м3')
-  const sf2TeamB = qfWinners[3] || (t ? t.bracketWinnerOf(4) : 'победитель м4')
+  const sf1TeamA = isFourTeams
+    ? bracket.qf[0]?.teamA ?? 'Команда 1'
+    : qfWinners[0] || (t ? t.bracketWinnerOf(1) : 'победитель м1')
+  const sf1TeamB = isFourTeams
+    ? bracket.qf[0]?.teamB ?? 'Команда 2'
+    : qfWinners[1] || (t ? t.bracketWinnerOf(2) : 'победитель м2')
+  const sf2TeamA = isFourTeams
+    ? bracket.qf[1]?.teamA ?? 'Команда 3'
+    : qfWinners[2] || (t ? t.bracketWinnerOf(3) : 'победитель м3')
+  const sf2TeamB = isFourTeams
+    ? bracket.qf[1]?.teamB ?? 'Команда 4'
+    : qfWinners[3] || (t ? t.bracketWinnerOf(4) : 'победитель м4')
 
   const sf1Winner = getBracketWinner(
     sf1TeamA,
@@ -335,54 +347,68 @@ export function BracketTree({
 
   return (
     <div className="lane-card p-4 sm:p-8 overflow-x-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_40px_1fr_40px_1fr] gap-y-8 lg:gap-y-0 items-stretch min-w-0 lg:min-w-[820px]">
-        <div className="flex flex-col justify-between gap-4">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-white/45">
-            {t ? t.bracketQf : '1/4 финала'}
-          </div>
-          <div className="flex flex-col gap-4">
-            {bracket.qf.map((m, idx) => (
-              <MatchNode
-                key={m.id}
-                matchLabel={t ? t.bracketMatch(idx + 1) : `матч ${idx + 1}`}
-                seedA={m.seedA}
-                seedB={m.seedB}
-                teamA={m.teamA}
-                teamB={m.teamB}
-                scoreA={m.scoreA}
-                scoreB={m.scoreB}
-                editable={editable}
-                canEditNames={true}
-                onChangeTeamA={(v) => onUpdateQf?.(idx, 'teamA', v)}
-                onChangeTeamB={(v) => onUpdateQf?.(idx, 'teamB', v)}
-                onChangeScoreA={(v) => onUpdateQf?.(idx, 'scoreA', v)}
-                onChangeScoreB={(v) => onUpdateQf?.(idx, 'scoreB', v)}
-                onSetScores={(sa, sb) => onSetMatchScores?.({ type: 'qf', index: idx }, sa, sb)}
-                doneLabel={t?.bracketDone}
-                waitLabel={t?.bracketWait}
-              />
-            ))}
-          </div>
-        </div>
+      <div
+        className={`grid grid-cols-1 gap-y-8 lg:gap-y-0 items-stretch min-w-0 ${
+          isFourTeams
+            ? 'lg:grid-cols-[1fr_40px_1fr] lg:max-w-4xl lg:mx-auto lg:min-w-[580px]'
+            : 'lg:grid-cols-[1fr_40px_1fr_40px_1fr] lg:min-w-[820px]'
+        }`}
+      >
+        {!isFourTeams && (
+          <>
+            <div className="flex flex-col justify-between gap-4">
+              <div className="text-xs font-medium text-white/55 lowercase">
+                {t ? t.bracketQf : '1/4 финала'}
+              </div>
+              <div className="flex flex-col gap-4">
+                {bracket.qf.map((m, idx) => (
+                  <MatchNode
+                    key={m.id}
+                    matchLabel={t ? t.bracketMatch(idx + 1) : `матч ${idx + 1}`}
+                    seedA={m.seedA}
+                    seedB={m.seedB}
+                    teamA={m.teamA}
+                    teamB={m.teamB}
+                    scoreA={m.scoreA}
+                    scoreB={m.scoreB}
+                    editable={editable}
+                    canEditNames={true}
+                    onChangeTeamA={(v) => onUpdateQf?.(idx, 'teamA', v)}
+                    onChangeTeamB={(v) => onUpdateQf?.(idx, 'teamB', v)}
+                    onChangeScoreA={(v) => onUpdateQf?.(idx, 'scoreA', v)}
+                    onChangeScoreB={(v) => onUpdateQf?.(idx, 'scoreB', v)}
+                    onSetScores={(sa, sb) => onSetMatchScores?.({ type: 'qf', index: idx }, sa, sb)}
+                    doneLabel={t?.bracketDone}
+                    waitLabel={t?.bracketWait}
+                  />
+                ))}
+              </div>
+            </div>
 
-        <div className="hidden lg:flex flex-col justify-around pt-6">
-          <BracketConnector heightClass="h-[46%]" />
-          <BracketConnector heightClass="h-[46%]" />
-        </div>
+            <div className="hidden lg:flex flex-col justify-around pt-6">
+              <BracketConnector heightClass="h-[46%]" />
+              <BracketConnector heightClass="h-[46%]" />
+            </div>
+          </>
+        )}
 
         <div className="flex flex-col justify-between">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-white/45">
+          <div className="text-xs font-medium text-white/55 lowercase">
             {t ? t.bracketSf : '1/2 финала'}
           </div>
           <div className="flex flex-1 flex-col justify-around gap-6 py-4">
             <MatchNode
               matchLabel={t ? t.bracketSfMatch(1) : 'полуфинал 1'}
+              seedA={isFourTeams ? 1 : null}
+              seedB={isFourTeams ? 2 : null}
               teamA={sf1TeamA}
               teamB={sf1TeamB}
               scoreA={bracket.sf[0].scoreA}
               scoreB={bracket.sf[0].scoreB}
               editable={editable}
-              canEditNames={false}
+              canEditNames={isFourTeams}
+              onChangeTeamA={isFourTeams ? (v) => onUpdateQf?.(0, 'teamA', v) : undefined}
+              onChangeTeamB={isFourTeams ? (v) => onUpdateQf?.(0, 'teamB', v) : undefined}
               onChangeScoreA={(v) => onUpdateSf?.(0, 'scoreA', v)}
               onChangeScoreB={(v) => onUpdateSf?.(0, 'scoreB', v)}
               onSetScores={(sa, sb) => onSetMatchScores?.({ type: 'sf', index: 0 }, sa, sb)}
@@ -391,12 +417,16 @@ export function BracketTree({
             />
             <MatchNode
               matchLabel={t ? t.bracketSfMatch(2) : 'полуфинал 2'}
+              seedA={isFourTeams ? 3 : null}
+              seedB={isFourTeams ? 4 : null}
               teamA={sf2TeamA}
               teamB={sf2TeamB}
               scoreA={bracket.sf[1].scoreA}
               scoreB={bracket.sf[1].scoreB}
               editable={editable}
-              canEditNames={false}
+              canEditNames={isFourTeams}
+              onChangeTeamA={isFourTeams ? (v) => onUpdateQf?.(1, 'teamA', v) : undefined}
+              onChangeTeamB={isFourTeams ? (v) => onUpdateQf?.(1, 'teamB', v) : undefined}
               onChangeScoreA={(v) => onUpdateSf?.(1, 'scoreA', v)}
               onChangeScoreB={(v) => onUpdateSf?.(1, 'scoreB', v)}
               onSetScores={(sa, sb) => onSetMatchScores?.({ type: 'sf', index: 1 }, sa, sb)}
@@ -411,7 +441,7 @@ export function BracketTree({
         </div>
 
         <div className="flex flex-col justify-between">
-          <div className="text-[11px] font-mono uppercase tracking-widest text-[#e03a48]">
+          <div className="text-xs font-medium text-[#e03a48] lowercase">
             {t ? t.bracketFinalLabel : 'гранд-финал'}
           </div>
           <div className="flex flex-1 flex-col justify-center gap-5 py-4">
@@ -437,7 +467,7 @@ export function BracketTree({
                   <Trophy className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-white/50">
+                  <div className="text-xs text-white/55 lowercase">
                     {t ? t.bracketChampionLabel : 'чемпион движники dbd'}
                   </div>
                   <div className="mt-0.5 text-sm font-semibold text-white truncate">
@@ -470,25 +500,18 @@ export function BracketSection({ bracket, syncStatus, lastUpdated, onRefresh, la
     <section id="bracket" className="scroll-mt-16 py-12 sm:py-20">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-dot text-3xl sm:text-5xl text-white lowercase">
-            {t.bracketHeading}
-          </h2>
-          <p className="mt-2.5 text-sm text-white/65 lowercase">
+          <div className="sk-heading-clip">
+            <h2 data-sk-heading="" className="sk-heading-reveal font-dot text-3xl sm:text-5xl text-white lowercase">
+              {t.bracketHeading}
+            </h2>
+          </div>
+          <p className="mt-2.5 max-w-[65ch] text-sm text-white/65 lowercase">
             {t.bracketSubtitle}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs text-white/75 lowercase">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                syncStatus === 'live'
-                  ? 'bg-[#53b888]'
-                  : syncStatus === 'error'
-                    ? 'bg-[#e03a48]'
-                    : 'bg-white/40'
-              }`}
-            />
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-xs text-white/60 lowercase">
             {syncStatus === 'live'
               ? formattedTime
                 ? t.bracketLiveAt(formattedTime)
@@ -502,7 +525,7 @@ export function BracketSection({ bracket, syncStatus, lastUpdated, onRefresh, la
             <button
               type="button"
               onClick={onRefresh}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-white/80 hover:text-white hover:border-white/30 transition-colors cursor-pointer lowercase"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-white/85 hover:text-white hover:border-white/30 transition-colors cursor-pointer lowercase"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               {t.bracketRefresh}
@@ -511,9 +534,9 @@ export function BracketSection({ bracket, syncStatus, lastUpdated, onRefresh, la
         </div>
       </div>
 
-      <div className="mt-10">
+      <ScrollReveal className="mt-10">
         <BracketTree bracket={bracket} editable={false} t={t} />
-      </div>
+      </ScrollReveal>
     </section>
   )
 }

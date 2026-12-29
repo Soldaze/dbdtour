@@ -138,7 +138,7 @@ export function KillerSelect({
                             {k.displayName}
                           </span>
                           {k.displayName !== k.name && (
-                            <span className="block truncate text-[10px] text-white/40">
+                            <span className="block truncate text-xs text-white/45">
                               {k.name}
                             </span>
                           )}

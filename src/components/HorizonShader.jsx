@@ -31,36 +31,38 @@ void main() {
   float lens = exp(-dot(d, d) * 7.0) * 0.36 * u_pointerActive;
   vec2 warped = uv - d * lens;
 
-  float t = u_time * 0.42;
-  float w1 = sin(warped.x * 3.1 + t) * 0.14;
-  float w2 = sin(warped.x * 5.7 - t * 1.25 + 1.4) * 0.07;
-  float w3 = cos(warped.x * 2.1 + t * 0.7 - 0.6) * 0.11;
-  float w4 = sin(warped.x * 8.4 + t * 0.9) * 0.035;
+  float t = u_time * 0.56;
+  float w1 = sin(warped.x * 3.1 + t) * 0.12;
+  float w2 = sin(warped.x * 5.7 - t * 1.25 + 1.4) * 0.06;
+  float w3 = cos(warped.x * 2.1 + t * 0.7 - 0.6) * 0.09;
+  float w4 = sin(warped.x * 8.4 + t * 0.9) * 0.03;
 
-  float horizonY = 0.48 + w1 + w2 + w3 + w4;
+  float horizonY = 0.28 + w1 + w2 + w3 + w4;
   float dist = abs(warped.y - horizonY);
 
-  float bandCore = exp(-dist * 5.2);
-  float bandHalo = exp(-dist * 2.1);
+  float bandCore = exp(-dist * 4.4);
+  float bandHalo = exp(-dist * 1.9);
 
   vec3 c1 = vec3(0.639, 0.267, 0.314);
   vec3 c2 = vec3(0.0, 0.0, 0.0);
   vec3 c3 = vec3(0.773, 0.545, 0.565);
 
-  float crest = smoothstep(0.15, 0.95, bandCore);
-  vec3 col = mix(c2, c1, bandHalo * 0.58);
-  col = mix(col, c3, crest * 0.44);
-  col += c3 * lens * 0.55;
+  float crest = smoothstep(0.12, 0.92, bandCore);
+  vec3 col = mix(c2, c1, bandHalo * 0.74);
+  col = mix(col, c3, crest * 0.62);
+  col += c3 * lens * 0.65;
 
-  float grain = (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.085;
-  col = max(col + grain * (bandHalo + 0.15), 0.0);
+  float grain = (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.09;
+  col = max(col + grain * (bandHalo + 0.12), 0.0);
 
   outColor = vec4(col, 1.0);
 }`
 
-export function HorizonShader() {
+export function HorizonShader({ active = true }) {
   const wrapRef = useRef(null)
   const canvasRef = useRef(null)
+  const activeRef = useRef(active)
+  activeRef.current = active
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -112,6 +114,7 @@ export function HorizonShader() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let rafId = 0
     let visible = true
+    let docVisible = document.visibilityState === 'visible'
     let lastTs = 0
     let elapsed = 0
     let targetX = 0.5
@@ -174,7 +177,7 @@ export function HorizonShader() {
     }
 
     const render = (ts) => {
-      if (!visible) {
+      if (!activeRef.current || !docVisible) {
         rafId = 0
         return
       }
@@ -192,23 +195,27 @@ export function HorizonShader() {
       if (!reduced) rafId = requestAnimationFrame(render)
     }
 
-    syncPendingSize()
-    drawFrame()
-    if (!reduced) {
-      rafId = requestAnimationFrame(render)
+    const syncLoop = () => {
+      if (activeRef.current && docVisible && !reduced && !rafId) {
+        lastTs = 0
+        rafId = requestAnimationFrame(render)
+      } else if ((!activeRef.current || !docVisible) && rafId) {
+        cancelAnimationFrame(rafId)
+        rafId = 0
+      }
     }
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting
-        if (visible && !reduced && !rafId) {
-          lastTs = 0
-          rafId = requestAnimationFrame(render)
-        }
-      },
-      { rootMargin: '120px' }
-    )
-    io.observe(wrap)
+    syncPendingSize()
+    drawFrame()
+    syncLoop()
+
+    const checkInterval = setInterval(syncLoop, 180)
+
+    const onVis = () => {
+      docVisible = document.visibilityState === 'visible'
+      syncLoop()
+    }
+    document.addEventListener('visibilitychange', onVis)
 
     const ro = new ResizeObserver(resize)
     ro.observe(wrap)
@@ -217,9 +224,10 @@ export function HorizonShader() {
     window.addEventListener('pointerleave', onPointerLeave, { passive: true })
 
     return () => {
+      clearInterval(checkInterval)
       cancelAnimationFrame(rafId)
-      io.disconnect()
       ro.disconnect()
+      document.removeEventListener('visibilitychange', onVis)
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerleave', onPointerLeave)
       gl.deleteBuffer(buf)
@@ -233,17 +241,13 @@ export function HorizonShader() {
     <div
       ref={wrapRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-75"
+      className="pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen"
       style={{
         background:
-          'radial-gradient(ellipse 75% 45% at 50% 52%, rgba(163,68,80,0.22) 0%, rgba(197,139,144,0.08) 40%, transparent 78%)',
-        maskImage:
-          'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
-        WebkitMaskImage:
-          'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+          'radial-gradient(ellipse 85% 42% at 50% 74%, rgba(163,68,80,0.28) 0%, rgba(197,139,144,0.10) 44%, transparent 78%)',
       }}
     >
-      <canvas ref={canvasRef} className="h-full w-full block" />
+      <canvas ref={canvasRef} className="h-full w-full block opacity-[0.82]" />
     </div>
   )
 }

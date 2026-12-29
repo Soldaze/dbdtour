@@ -34,7 +34,7 @@ export function AdminPage({
       return { ok: false, status: 404, error: 'обнови код worker (нет маршрута /api/bracket/verify)' }
     }
     if (res.status === 429) {
-      return { ok: false, status: 429, error: 'слишком много попыток — подожди пару минут' }
+      return { ok: false, status: 429, error: 'слишком много попыток, подожди пару минут' }
     }
     return { ok: false, status: res.status, error: 'неверный пароль администратора' }
   }
@@ -163,7 +163,7 @@ export function AdminPage({
           type: 'ok',
           text:
             res.mode === 'remote'
-              ? 'опубликовано в cloudflare kv — у всех зрителей обновится в течение 10–12 сек'
+              ? 'опубликовано в cloudflare kv: у всех зрителей обновится в течение 10-12 сек'
               : 'сохранено локально (укажи WORKER_API_URL в src/config.js для публикации всем)',
         })
       } else {
@@ -177,7 +177,7 @@ export function AdminPage({
             res.status === 401
               ? 'неверный пароль администратора (ADMIN_TOKEN)'
               : res.status === 429
-                ? 'слишком много попыток — подожди пару минут'
+                ? 'слишком много попыток, подожди пару минут'
                 : res.error || 'не удалось сохранить',
         })
       }
@@ -283,7 +283,7 @@ export function AdminPage({
                   type="button"
                   onClick={handlePublish}
                   disabled={saving}
-                  className={`inline-flex min-h-[42px] sm:min-h-0 items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all cursor-pointer lowercase disabled:opacity-50 ${
+                  className={`inline-flex min-h-[42px] sm:min-h-0 items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-[background-color,color,box-shadow,opacity] cursor-pointer lowercase disabled:opacity-50 ${
                     hasUnsaved
                       ? 'bg-[#53b888] text-black hover:bg-[#66c99a] shadow-[0_0_24px_rgba(83,184,136,0.35)]'
                       : 'bg-white text-black hover:bg-white/90'

@@ -3,16 +3,17 @@
 @theme {
   --font-dot: "DotGothic16", ui-monospace, monospace;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   --color-ground: #000000;
+  --color-band-swirl: #050505;
   --color-card: #0b0b0d;
   --color-card-hover: #121216;
   --color-footer: #080808;
   --color-ink: #ffffff;
   --color-ink-soft: #e5e5e5;
-  --color-muted: rgba(255, 255, 255, 0.56);
-  --color-faint: rgba(255, 255, 255, 0.34);
+  --color-muted: rgba(255, 255, 255, 0.62);
+  --color-faint: rgba(255, 255, 255, 0.42);
   --color-crimson: #e03a48;
   --color-amber: #e2934b;
   --color-mint: #53b888;
@@ -82,36 +83,22 @@
 }
 
 .font-mono-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 
 @layer components {
   .lane-card {
-    background-color: rgba(11, 11, 13, 0.92);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background-color: rgba(11, 11, 13, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 28px;
   }
 
-  .lane-inset {
-    background-color: rgba(5, 5, 7, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-  }
-
-  .placeholder-frame {
-    background:
-      repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.015),
-        rgba(255, 255, 255, 0.015) 8px,
-        rgba(255, 255, 255, 0.04) 8px,
-        rgba(255, 255, 255, 0.04) 16px
-      ),
-      #0d0d10;
-    border: 1px dashed rgba(255, 255, 255, 0.16);
+  .lane-surface {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 14px;
   }
 }
 
@@ -148,23 +135,35 @@
   height: 100%;
 }
 
-@keyframes glyph-in {
+@keyframes sk-light-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
+  }
+}
+
+@keyframes glyph-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 }
 
 .hero-glyph {
   display: inline-block;
-  opacity: 0;
-  animation: glyph-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: glyph-in 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-env-enter {
+  animation: sk-light-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-ambient {
@@ -176,6 +175,27 @@
     rgba(30, 30, 30, 0.2) 70%,
     transparent 100%
   );
+}
+
+.hero-departure {
+  transform: translate3d(0, var(--hero-y, 0px), 0) scale(var(--hero-scale, 1));
+  opacity: var(--hero-opacity, 1);
+  will-change: transform, opacity;
+}
+
+.band-content {
+  transform: translate3d(0, calc(var(--sec-exit, 0) * -20px), 0);
+  will-change: transform;
+}
+
+.sk-heading-clip {
+  clip-path: inset(-0.08em -2px);
+}
+
+.sk-heading-reveal {
+  opacity: var(--heading-p, 1);
+  transform: perspective(700px) translate3d(0, calc((1 - var(--heading-p, 1)) * 100%), calc((1 - var(--heading-p, 1)) * -12px));
+  will-change: transform, opacity;
 }
 
 @keyframes orb-drift-1 {
@@ -307,47 +327,35 @@
   transform: translate3d(0, 0, 0);
 }
 
-@keyframes spring-reveal {
-  0% {
+@keyframes smooth-reveal {
+  from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.96);
+    transform: translate3d(0, 12px, 0) scale(0.98);
   }
-  70% {
+  to {
     opacity: 1;
-    transform: translate3d(0, -2px, 0) scale(1.008);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: none;
   }
 }
 
-.spring-item {
-  animation: spring-reveal 0.52s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+.smooth-item {
+  animation: smooth-reveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.builder-spring-grid {
+.builder-grid {
   transition:
-    grid-template-columns 0.56s cubic-bezier(0.34, 1.28, 0.64, 1),
-    gap 0.45s ease;
+    grid-template-columns 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    gap 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.builder-spring-panel {
-  transition: height 0.56s cubic-bezier(0.34, 1.28, 0.64, 1);
+.builder-panel {
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-3d {
-  opacity: 0;
-  transform: perspective(1000px) translate3d(0, 32px, -26px) rotateX(2deg);
-  transition:
-    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: var(--reveal-p, 1);
+  transform: perspective(1000px) translate3d(0, calc((1 - var(--reveal-p, 1)) * 52px), calc((1 - var(--reveal-p, 1)) * -36px)) rotateX(calc((1 - var(--reveal-p, 1)) * 2.5deg)) scale(calc(0.97 + var(--reveal-p, 1) * 0.03));
   will-change: opacity, transform;
-}
-
-.reveal-3d[data-visible="true"] {
-  opacity: 1;
-  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
 }
 
 @property --rl-key {
@@ -369,26 +377,24 @@
 }
 
 .reflected-light-field {
-  --rl-key: rgba(83, 184, 136, 0.16);
-  --rl-fill: rgba(116, 123, 134, 0.13);
-  --rl-rim: rgba(224, 58, 72, 0.10);
+  --rl-key: rgba(83, 184, 136, 0.28);
+  --rl-fill: rgba(116, 123, 134, 0.20);
+  --rl-rim: rgba(224, 58, 72, 0.16);
   background:
-    radial-gradient(29% 43% at 84% 42%, var(--rl-key), transparent 72%),
-    radial-gradient(26% 37% at 64% 29%, var(--rl-fill), transparent 70%),
-    radial-gradient(30% 25% at 75% 85%, var(--rl-rim), transparent 72%),
-    radial-gradient(15% 29% at 18% 54%, var(--rl-key), transparent 72%);
+    radial-gradient(34% 46% at 84% 42%, color-mix(in oklab, var(--rl-key) 92%, transparent), transparent 72%),
+    radial-gradient(30% 40% at 64% 29%, color-mix(in oklab, var(--rl-fill) 88%, transparent), transparent 70%),
+    radial-gradient(34% 28% at 75% 84%, color-mix(in oklab, var(--rl-rim) 86%, transparent), transparent 72%),
+    radial-gradient(22% 34% at 18% 54%, color-mix(in oklab, var(--rl-key) 82%, transparent), transparent 72%);
   transition:
     --rl-key 1.3s cubic-bezier(0.4, 0, 0.2, 1),
     --rl-fill 1.3s cubic-bezier(0.4, 0, 0.2, 1),
     --rl-rim 1.3s cubic-bezier(0.4, 0, 0.2, 1);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%);
 }
 
 .reflected-light-field[data-tone="ban"] {
-  --rl-key: rgba(224, 58, 72, 0.20);
-  --rl-fill: rgba(163, 68, 80, 0.15);
-  --rl-rim: rgba(197, 139, 144, 0.12);
+  --rl-key: rgba(224, 58, 72, 0.30);
+  --rl-fill: rgba(163, 68, 80, 0.22);
+  --rl-rim: rgba(197, 139, 144, 0.16);
 }
 
 @keyframes hero-fade-up {
@@ -398,13 +404,21 @@
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: none;
   }
 }
 
 .hero-stagger {
-  opacity: 0;
-  animation: hero-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-instant .hero-glyph,
+.hero-instant .hero-stagger,
+.hero-instant .hero-env-enter {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -413,20 +427,23 @@
   }
   .focal-conic-wrap,
   .ambient-orb,
-  .spring-item {
+  .smooth-item {
     animation: none;
   }
-  .builder-spring-grid,
-  .builder-spring-panel,
+  .builder-grid,
+  .builder-panel,
   .reflected-light-field {
     transition: none;
   }
   .hero-glyph,
   .hero-stagger,
+  .hero-env-enter,
   .reveal-block,
-  .reveal-3d {
+  .reveal-3d,
+  .sk-heading-reveal {
     opacity: 1;
     transform: none;
+    filter: none;
     animation: none;
     transition: none;
   }

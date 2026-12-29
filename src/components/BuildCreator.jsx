@@ -20,6 +20,7 @@ import {
   resolveKillerBalance,
 } from '../utils/dbdranked'
 import { KillerSelect } from './KillerSelect'
+import { ScrollReveal } from './ScrollReveal'
 
 const RESERVE_IDX = 4
 
@@ -86,7 +87,7 @@ async function ensureFonts() {
       document.fonts.load('800 32px "Manrope"'),
       document.fonts.load('700 24px "Manrope"'),
       document.fonts.load('600 16px "Manrope"'),
-      document.fonts.load('500 13px "JetBrains Mono"'),
+      document.fonts.load('500 13px "Manrope"'),
     ])
     await document.fonts.ready
   } catch {
@@ -166,7 +167,7 @@ function drawDiamondPerk(ctx, { cx, cy, half, iconSize, perk, img, stroke, fill,
     ctx.fillText(getInitials(perk.displayName || perk.name), cx, cy)
   } else {
     ctx.fillStyle = 'rgba(255,255,255,0.22)'
-    ctx.font = `500 ${Math.round(half * 0.34)}px "JetBrains Mono", monospace`
+    ctx.font = `500 ${Math.round(half * 0.34)}px "Manrope", system-ui, sans-serif`
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.fillText(locked ? '×' : '+', cx, cy)
@@ -192,15 +193,15 @@ function drawSquareSlot(ctx, { cx, cy, size, iconSize, item, img, stroke, fill, 
     ctx.fillText(getInitials(item.displayName || item.name), cx, cy)
   } else {
     ctx.fillStyle = 'rgba(255,255,255,0.2)'
-    ctx.font = `500 ${Math.round(size * 0.24)}px "JetBrains Mono", monospace`
+    ctx.font = `500 ${Math.round(size * 0.24)}px "Manrope", system-ui, sans-serif`
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText('—', cx, cy)
+    ctx.fillText('-', cx, cy)
   }
 
   if (showPlus && item) {
     ctx.fillStyle = 'rgba(255,255,255,0.85)'
-    ctx.font = `700 ${Math.round(size * 0.24)}px "JetBrains Mono", monospace`
+    ctx.font = `700 ${Math.round(size * 0.24)}px "Manrope", system-ui, sans-serif`
     ctx.textAlign = 'right'
     ctx.textBaseline = 'top'
     ctx.fillText('+', cx + half - 5, cy - half + 2)
@@ -233,10 +234,10 @@ function drawHexSlot(ctx, { cx, cy, radius, iconSize, item, img, stroke, fill })
     ctx.fillText(getInitials(item.displayName || item.name), cx, cy)
   } else {
     ctx.fillStyle = 'rgba(255,255,255,0.22)'
-    ctx.font = `500 ${Math.round(radius * 0.36)}px "JetBrains Mono", monospace`
+    ctx.font = `500 ${Math.round(radius * 0.36)}px "Manrope", system-ui, sans-serif`
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText('—', cx, cy)
+    ctx.fillText('-', cx, cy)
   }
 }
 
@@ -326,7 +327,7 @@ async function renderKillerPng({
   ctx.lineWidth = 1.5
   ctx.stroke()
   ctx.fillStyle = pillColor
-  ctx.font = '700 15px "JetBrains Mono", monospace'
+  ctx.font = '700 15px "Manrope", system-ui, sans-serif'
   ctx.textAlign = 'center'
   ctx.fillText(pillText, W - 143, 68)
 
@@ -369,7 +370,7 @@ async function renderKillerPng({
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
   ctx.fillStyle = '#ff8a93'
-  ctx.font = '700 13px "JetBrains Mono", monospace'
+  ctx.font = '700 13px "Manrope", system-ui, sans-serif'
   ctx.fillText(
     `${t.builderPngKillerRole}${tierLabel ? ` · ${tierLabel.toUpperCase()}` : ''}`,
     70,
@@ -417,7 +418,7 @@ async function renderKillerPng({
     ctx.textAlign = 'center'
     ctx.textBaseline = 'top'
     ctx.fillStyle = perk ? '#ffffff' : 'rgba(255,255,255,0.32)'
-    ctx.font = perk ? '800 20px "Manrope", system-ui, sans-serif' : '600 15px "JetBrains Mono", monospace'
+    ctx.font = perk ? '800 20px "Manrope", system-ui, sans-serif' : '600 15px "Manrope", system-ui, sans-serif'
     if (perk) {
       wrapText(ctx, perk.displayName || perk.name, cx, cy + 114, 250, 24, 2)
     } else {
@@ -435,7 +436,7 @@ async function renderKillerPng({
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
   ctx.fillStyle = 'rgba(255,255,255,0.52)'
-  ctx.font = '700 13px "JetBrains Mono", monospace'
+  ctx.font = '700 13px "Manrope", system-ui, sans-serif'
   ctx.fillText(t.builderPngOffering, 924, 160)
 
   drawHexSlot(ctx, {
@@ -454,7 +455,7 @@ async function renderKillerPng({
   ctx.fillStyle = selectedOffering ? '#ffffff' : 'rgba(255,255,255,0.32)'
   ctx.font = selectedOffering
     ? '800 20px "Manrope", system-ui, sans-serif'
-    : '600 15px "JetBrains Mono", monospace'
+    : '600 15px "Manrope", system-ui, sans-serif'
   if (selectedOffering) {
     wrapText(ctx, selectedOffering.displayName || selectedOffering.name, 1109, 358, 376, 24, 2)
   } else {
@@ -471,7 +472,7 @@ async function renderKillerPng({
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
   ctx.fillStyle = 'rgba(255,255,255,0.52)'
-  ctx.font = '700 13px "JetBrains Mono", monospace'
+  ctx.font = '700 13px "Manrope", system-ui, sans-serif'
   ctx.fillText(t.builderPngPowerAddons, 924, 470)
 
   drawSquareSlot(ctx, {
@@ -488,7 +489,7 @@ async function renderKillerPng({
   ctx.textAlign = 'center'
   ctx.textBaseline = 'top'
   ctx.fillStyle = 'rgba(255,255,255,0.52)'
-  ctx.font = '700 14px "JetBrains Mono", monospace'
+  ctx.font = '700 14px "Manrope", system-ui, sans-serif'
   ctx.fillText(t.builderPowerLabel.toUpperCase(), 976, 658)
 
   const addonCenters = [1110, 1244]
@@ -512,7 +513,7 @@ async function renderKillerPng({
     ctx.fillStyle = addon ? '#ffffff' : 'rgba(255,255,255,0.32)'
     ctx.font = addon
       ? '700 15px "Manrope", system-ui, sans-serif'
-      : '600 13px "JetBrains Mono", monospace'
+      : '600 13px "Manrope", system-ui, sans-serif'
     if (addon) {
       wrapText(ctx, addon.displayName || addon.name, addonCenters[i], 656, 128, 19, 2)
     } else {
@@ -529,7 +530,7 @@ async function renderKillerPng({
   ctx.textBaseline = 'middle'
   ctx.textAlign = 'left'
   ctx.fillStyle = 'rgba(255,255,255,0.48)'
-  ctx.font = '600 14px "JetBrains Mono", monospace'
+  ctx.font = '600 14px "Manrope", system-ui, sans-serif'
   ctx.fillText(`${t.builderPngMapLabel}: `, 44, 822)
   const mapLabelW = ctx.measureText(`${t.builderPngMapLabel}: `).width
   ctx.fillStyle = '#ffffff'
@@ -538,7 +539,7 @@ async function renderKillerPng({
 
   ctx.textAlign = 'right'
   ctx.fillStyle = 'rgba(255,255,255,0.48)'
-  ctx.font = '600 13px "JetBrains Mono", monospace'
+  ctx.font = '600 13px "Manrope", system-ui, sans-serif'
   ctx.fillText(
     t.builderPngFooterMeta(maxRepetition, new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'ru-RU')),
     W - 44,
@@ -673,7 +674,7 @@ async function renderSurvivorSquadPng({
   ctx.lineWidth = 1.5
   ctx.stroke()
   ctx.fillStyle = pillColor
-  ctx.font = '700 16px "JetBrains Mono", monospace'
+  ctx.font = '700 16px "Manrope", system-ui, sans-serif'
   ctx.textAlign = 'center'
   ctx.fillText(pillText, W - 148, 89)
 
@@ -701,7 +702,7 @@ async function renderSurvivorSquadPng({
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
     ctx.fillStyle = '#8ae0b5'
-    ctx.font = '700 14px "JetBrains Mono", monospace'
+    ctx.font = '700 14px "Manrope", system-ui, sans-serif'
     const tagTxt = `SURVIVOR ${sIdx + 1}`
     ctx.fillText(tagTxt, 68, ry + 28)
 
@@ -734,7 +735,7 @@ async function renderSurvivorSquadPng({
       ctx.textAlign = 'center'
       ctx.textBaseline = 'top'
       ctx.fillStyle = perk ? '#ffffff' : 'rgba(255,255,255,0.32)'
-      ctx.font = perk ? '800 18px "Manrope", system-ui, sans-serif' : '600 14px "JetBrains Mono", monospace'
+      ctx.font = perk ? '800 18px "Manrope", system-ui, sans-serif' : '600 14px "Manrope", system-ui, sans-serif'
       if (perk) {
         wrapText(ctx, perk.displayName || perk.name, cx, ry + 220, 166, 22, 2)
       } else {
@@ -766,7 +767,7 @@ async function renderSurvivorSquadPng({
     ctx.textAlign = 'center'
     ctx.textBaseline = 'top'
     ctx.fillStyle = item ? '#d8e8ff' : 'rgba(255,255,255,0.32)'
-    ctx.font = item ? '800 16px "Manrope", system-ui, sans-serif' : '600 13px "JetBrains Mono", monospace'
+    ctx.font = item ? '800 16px "Manrope", system-ui, sans-serif' : '600 13px "Manrope", system-ui, sans-serif'
     if (item) {
       wrapText(ctx, item.displayName || item.name, 846, ry + 216, 144, 20, 2)
     } else {
@@ -790,7 +791,7 @@ async function renderSurvivorSquadPng({
       ctx.textAlign = 'center'
       ctx.textBaseline = 'top'
       ctx.fillStyle = addon ? '#ffffff' : 'rgba(255,255,255,0.30)'
-      ctx.font = addon ? '700 15px "Manrope", system-ui, sans-serif' : '600 13px "JetBrains Mono", monospace'
+      ctx.font = addon ? '700 15px "Manrope", system-ui, sans-serif' : '600 13px "Manrope", system-ui, sans-serif'
       if (addon) {
         wrapText(ctx, addon.displayName || addon.name, survAddonCx[aIdx], ry + 216, 126, 19, 2)
       } else {
@@ -812,7 +813,7 @@ async function renderSurvivorSquadPng({
     ctx.textAlign = 'center'
     ctx.textBaseline = 'top'
     ctx.fillStyle = off ? '#e8d6ff' : 'rgba(255,255,255,0.32)'
-    ctx.font = off ? '800 16px "Manrope", system-ui, sans-serif' : '600 13px "JetBrains Mono", monospace'
+    ctx.font = off ? '800 16px "Manrope", system-ui, sans-serif' : '600 13px "Manrope", system-ui, sans-serif'
     if (off) {
       wrapText(ctx, off.displayName || off.name, 1296, ry + 216, 168, 20, 2)
     } else {
@@ -832,7 +833,7 @@ async function renderSurvivorSquadPng({
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
   ctx.fillStyle = '#f6ba80'
-  ctx.font = '700 15px "JetBrains Mono", monospace'
+  ctx.font = '700 15px "Manrope", system-ui, sans-serif'
   ctx.fillText(t.builderPngReserveTitle, 68, reserveY + 28)
 
   ctx.textAlign = 'right'
@@ -861,7 +862,7 @@ async function renderSurvivorSquadPng({
     ctx.textAlign = 'center'
     ctx.textBaseline = 'top'
     ctx.fillStyle = perk ? '#ffffff' : 'rgba(255,255,255,0.32)'
-    ctx.font = perk ? '800 17px "Manrope", system-ui, sans-serif' : '600 14px "JetBrains Mono", monospace'
+    ctx.font = perk ? '800 17px "Manrope", system-ui, sans-serif' : '600 14px "Manrope", system-ui, sans-serif'
     if (perk) {
       wrapText(ctx, perk.displayName || perk.name, cx, reserveY + 206, 212, 21, 2)
     } else {
@@ -879,7 +880,7 @@ async function renderSurvivorSquadPng({
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
   ctx.fillStyle = 'rgba(255,255,255,0.48)'
-  ctx.font = '600 14px "JetBrains Mono", monospace'
+  ctx.font = '600 14px "Manrope", system-ui, sans-serif'
   ctx.fillText(`${t.builderPngMapLabel}: `, 42, fy)
   const labelW = ctx.measureText(`${t.builderPngMapLabel}: `).width
   ctx.fillStyle = '#ffffff'
@@ -888,7 +889,7 @@ async function renderSurvivorSquadPng({
 
   ctx.textAlign = 'right'
   ctx.fillStyle = 'rgba(255,255,255,0.48)'
-  ctx.font = '600 13px "JetBrains Mono", monospace'
+  ctx.font = '600 13px "Manrope", system-ui, sans-serif'
   ctx.fillText(
     t.builderPngFooterMeta(maxRepetition, new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'ru-RU')),
     W - 42,
@@ -1354,10 +1355,12 @@ export function BuildCreator({ lang, t }) {
     <section id="builds" className="scroll-mt-16 py-12 sm:py-20 pb-20 sm:pb-28">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-dot text-3xl sm:text-5xl text-white lowercase">
-            {t.builderHeading}
-          </h2>
-          <p className="mt-2.5 text-sm text-white/65 lowercase max-w-2xl">
+          <div className="sk-heading-clip">
+            <h2 data-sk-heading="" className="sk-heading-reveal font-dot text-3xl sm:text-5xl text-white lowercase">
+              {t.builderHeading}
+            </h2>
+          </div>
+          <p className="mt-2.5 text-sm text-white/65 lowercase max-w-[65ch]">
             {t.builderSubtitle}
           </p>
         </div>
@@ -1373,19 +1376,22 @@ export function BuildCreator({ lang, t }) {
       </div>
 
       {!computed ? (
-        <div className="mt-10 lane-card p-8 text-sm text-white/55 lowercase">
-          {t.builderLoading}
-        </div>
+        <ScrollReveal className="mt-10">
+          <div className="lane-card p-8 text-sm text-white/55 lowercase">
+            {t.builderLoading}
+          </div>
+        </ScrollReveal>
       ) : (
-        <div
-          className={`mt-10 grid grid-cols-1 gap-6 items-stretch builder-spring-grid ${
-            side === 'survivor'
-              ? 'lg:grid-cols-[1.46fr_1fr]'
-              : 'lg:grid-cols-[1.02fr_1.12fr]'
-          }`}
-        >
+        <ScrollReveal className="mt-10">
           <div
-            className={`min-w-0 lane-card p-4 sm:p-6 flex flex-col gap-4 builder-spring-panel ${
+            className={`grid grid-cols-1 gap-6 items-stretch builder-grid ${
+              side === 'survivor'
+                ? 'lg:grid-cols-[1.32fr_1.06fr]'
+                : 'lg:grid-cols-[1.02fr_1.12fr]'
+            }`}
+          >
+          <div
+            className={`min-w-0 lane-card p-4 sm:p-6 flex flex-col gap-4 builder-panel ${
               side === 'survivor' ? 'lg:h-[940px]' : 'lg:h-[680px]'
             }`}
           >
@@ -1413,7 +1419,7 @@ export function BuildCreator({ lang, t }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <span className="text-[11px] text-white/45 lowercase">
+                <span className="text-xs text-white/55 lowercase">
                   {t.builderMatchKiller}
                 </span>
                 <KillerSelect
@@ -1427,7 +1433,7 @@ export function BuildCreator({ lang, t }) {
               </div>
 
               <label className="flex flex-col gap-1">
-                <span className="text-[11px] text-white/45 lowercase">
+                <span className="text-xs text-white/55 lowercase">
                   {t.builderTeamOrNick}
                 </span>
                 <input
@@ -1459,22 +1465,20 @@ export function BuildCreator({ lang, t }) {
                     />
                   )}
                   <div className="min-w-0">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-white/45">
+                    <div className="text-xs text-white/55 lowercase">
                       {side === 'killer'
                         ? t.builderKillerSide
                         : `${t.builderSurvSide} vs ${computed.activeKiller.displayName}`}{' '}
                       · dbdranked
                     </div>
-                    <div className="text-base sm:text-lg font-bold tracking-tight text-white truncate">
+                    <div className="text-sm font-bold tracking-tight text-white truncate">
                       {teamName.trim() || computed.activeKiller.displayName}
                     </div>
                   </div>
                 </div>
                 <span
-                  className={`rounded-full border px-2.5 py-0.5 text-[10px] font-mono shrink-0 ${
-                    hasViolation
-                      ? 'border-[#e03a48]/50 bg-[#e03a48]/15 text-[#ff8a93]'
-                      : 'border-[#53b888]/40 bg-[#53b888]/12 text-[#8ae0b5]'
+                  className={`font-mono-num text-xs font-semibold shrink-0 ${
+                    hasViolation ? 'text-[#ff8a93]' : 'text-[#8ae0b5]'
                   }`}
                 >
                   {hasViolation
@@ -1495,7 +1499,7 @@ export function BuildCreator({ lang, t }) {
               )}
 
               {side === 'killer' ? (
-                <div key="killer-loadout" className="spring-item my-auto flex flex-col gap-3.5 py-1">
+                <div key="killer-loadout" className="smooth-item my-auto flex flex-col gap-3.5 py-1">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     {killerSlots.map((perk, idx) => {
                       const isActive = pickerTab === 'perks' && activeSlot === idx
@@ -1672,7 +1676,7 @@ export function BuildCreator({ lang, t }) {
                         key={sIdx}
                         onClick={() => setActiveSurvIdx(sIdx)}
                         style={{ animationDelay: `${sIdx * 45}ms` }}
-                        className={`spring-item rounded-xl border p-2 transition-colors cursor-pointer ${
+                        className={`smooth-item rounded-xl border p-2 transition-colors cursor-pointer ${
                           isActiveRow
                             ? 'border-[#53b888]/60 bg-[#53b888]/[0.07]'
                             : 'border-white/[0.08] bg-black/45 hover:border-white/20'
@@ -1930,7 +1934,7 @@ export function BuildCreator({ lang, t }) {
                       setPickerTab('perks')
                     }}
                     style={{ animationDelay: '180ms' }}
-                    className={`spring-item rounded-xl border p-2 transition-colors cursor-pointer ${
+                    className={`smooth-item rounded-xl border p-2 transition-colors cursor-pointer ${
                       isReserveActive
                         ? 'border-[#e2934b]/65 bg-[#e2934b]/[0.08]'
                         : 'border-white/[0.08] bg-black/45 hover:border-white/20'
@@ -2059,12 +2063,12 @@ export function BuildCreator({ lang, t }) {
           </div>
 
           <div
-            className={`min-w-0 lane-card p-4 sm:p-6 flex flex-col gap-4 builder-spring-panel ${
+            className={`min-w-0 lane-card p-4 sm:p-6 flex flex-col gap-4 builder-panel ${
               side === 'survivor' ? 'lg:h-[940px]' : 'lg:h-[680px]'
             }`}
           >
             <div className="flex flex-col gap-3 shrink-0">
-              <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible no-scrollbar">
+              <div className="flex flex-wrap gap-1.5">
                 {pickerTabs.map((tab) => {
                   const active = pickerTab === tab.id
                   return (
@@ -2078,7 +2082,7 @@ export function BuildCreator({ lang, t }) {
                           setActiveSurvIdx(0)
                         }
                       }}
-                      className={`shrink-0 rounded-full px-3 py-2 sm:py-1.5 text-xs font-semibold transition-colors cursor-pointer lowercase ${
+                      className={`shrink-0 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer lowercase ${
                         active
                           ? 'bg-white text-black'
                           : 'border border-white/12 bg-white/[0.03] text-white/65 hover:text-white'
@@ -2167,33 +2171,31 @@ export function BuildCreator({ lang, t }) {
                         key={perk.id}
                         type="button"
                         onClick={() => pickPerk(perk)}
-                        className={`relative lane-inset p-2.5 flex items-center gap-2 text-left transition-colors cursor-pointer ${
+                        className={`relative rounded-xl p-2.5 flex items-center gap-2 text-left transition-colors cursor-pointer ${
                           chosenByCurrent
                             ? side === 'killer'
-                              ? 'border-[#e03a48]/70 bg-[#e03a48]/18'
+                              ? 'bg-[#e03a48]/18 ring-1 ring-[#e03a48]/70'
                               : isReserveActive
-                                ? 'border-[#e2934b]/75 bg-[#e2934b]/18'
-                                : 'border-[#53b888]/75 bg-[#53b888]/18'
+                                ? 'bg-[#e2934b]/18 ring-1 ring-[#e2934b]/75'
+                                : 'bg-[#53b888]/18 ring-1 ring-[#53b888]/75'
                             : takenByOther
-                              ? 'opacity-50 border-white/10 hover:opacity-80'
-                              : 'hover:border-white/30'
+                              ? 'opacity-50 bg-white/[0.02] hover:opacity-80'
+                              : 'bg-white/[0.03] hover:bg-white/[0.06]'
                         }`}
                       >
                         {side === 'killer' && chosenByCurrent && (
-                          <span className="absolute right-1.5 top-1 rounded border border-[#e03a48]/50 bg-[#e03a48]/25 px-1.5 py-0.5 text-[9px] font-mono text-[#ff9ca4]">
+                          <span className="absolute right-1.5 top-1 text-xs font-mono-num font-semibold text-[#ff9ca4]">
                             #{killerSlotIdx + 1}
                           </span>
                         )}
                         {side === 'survivor' && ownerIdx !== undefined && (
                           <span
-                            className={`absolute right-1.5 top-1 max-w-[78px] truncate rounded px-1.5 py-0.5 text-[9px] font-mono lowercase ${
+                            className={`absolute right-1.5 top-1 max-w-[78px] truncate text-xs lowercase ${
                               ownerIdx === RESERVE_IDX
-                                ? chosenByCurrent
-                                  ? 'border border-[#e2934b]/55 bg-[#e2934b]/28 text-[#ffd0a1]'
-                                  : 'bg-[#e2934b]/20 text-[#f6ba80]'
+                                ? 'text-[#ffd0a1]'
                                 : chosenByCurrent
-                                  ? 'border border-[#53b888]/55 bg-[#53b888]/28 text-[#a6f0cb]'
-                                  : 'bg-white/12 text-white/80'
+                                  ? 'text-[#a6f0cb]'
+                                  : 'text-white/75'
                             }`}
                           >
                             {ownerLabel}
@@ -2207,10 +2209,10 @@ export function BuildCreator({ lang, t }) {
                           className="h-10 w-10 shrink-0 object-contain"
                         />
                         <div className="min-w-0">
-                          <div className="text-[11px] font-semibold text-white leading-tight line-clamp-2">
+                          <div className="text-xs font-semibold text-white leading-tight line-clamp-2">
                             {perk.displayName}
                           </div>
-                          <div className="mt-0.5 text-[10px] text-white/45 truncate">
+                          <div className="mt-0.5 text-xs text-white/45 truncate">
                             {perk.displayCharacter || t.perksCommon}
                           </div>
                         </div>
@@ -2227,14 +2229,14 @@ export function BuildCreator({ lang, t }) {
                         key={item.id}
                         type="button"
                         onClick={() => pickItem(item)}
-                        className={`relative lane-inset p-2.5 flex items-center gap-2.5 text-left transition-colors cursor-pointer ${
+                        className={`relative rounded-xl p-2.5 flex items-center gap-2.5 text-left transition-colors cursor-pointer ${
                           selected
-                            ? 'border-[#5b97e2]/75 bg-[#5b97e2]/18'
-                            : 'hover:border-white/30'
+                            ? 'bg-[#5b97e2]/18 ring-1 ring-[#5b97e2]/75'
+                            : 'bg-white/[0.03] hover:bg-white/[0.06]'
                         }`}
                       >
                         {selected && (
-                          <span className="absolute right-1.5 top-1 rounded border border-[#5b97e2]/55 bg-[#5b97e2]/25 px-1.5 py-0.5 text-[9px] font-mono text-[#c7dfff] lowercase">
+                          <span className="absolute right-1.5 top-1 text-xs text-[#c7dfff] lowercase">
                             {activeSurv?.name?.trim() || t.builderTakenBy(activeSurvIdx + 1)}
                           </span>
                         )}
@@ -2246,10 +2248,10 @@ export function BuildCreator({ lang, t }) {
                           className="h-10 w-10 shrink-0 object-contain"
                         />
                         <div className="min-w-0">
-                          <div className="text-[11px] font-semibold text-white leading-tight line-clamp-2">
+                          <div className="text-xs font-semibold text-white leading-tight line-clamp-2">
                             {item.displayName}
                           </div>
-                          <div className="mt-0.5 text-[10px] text-white/45 truncate">
+                          <div className="mt-0.5 text-xs text-white/45 truncate">
                             {item.displayType}
                           </div>
                         </div>
@@ -2272,22 +2274,20 @@ export function BuildCreator({ lang, t }) {
                         key={addon.id}
                         type="button"
                         onClick={() => pickAddon(addon)}
-                        className={`relative lane-inset p-2.5 flex items-center gap-2.5 text-left transition-colors cursor-pointer ${
+                        className={`relative rounded-xl p-2.5 flex items-center gap-2.5 text-left transition-colors cursor-pointer ${
                           selected
                             ? side === 'killer'
-                              ? 'border-[#e03a48]/75 bg-[#e03a48]/18'
-                              : 'border-[#e2934b]/75 bg-[#e2934b]/18'
+                              ? 'bg-[#e03a48]/18 ring-1 ring-[#e03a48]/75'
+                              : 'bg-[#e2934b]/18 ring-1 ring-[#e2934b]/75'
                             : raritySt
-                              ? `${raritySt.border} hover:border-white/40`
-                              : 'hover:border-white/30'
+                              ? `border ${raritySt.border} bg-white/[0.02] hover:border-white/40`
+                              : 'bg-white/[0.03] hover:bg-white/[0.06]'
                         }`}
                       >
                         {selected && (
                           <span
-                            className={`absolute right-1.5 top-1 rounded px-1.5 py-0.5 text-[9px] font-mono ${
-                              side === 'killer'
-                                ? 'border border-[#e03a48]/50 bg-[#e03a48]/25 text-[#ff9ca4]'
-                                : 'border border-[#e2934b]/55 bg-[#e2934b]/25 text-[#ffd0a1]'
+                            className={`absolute right-1.5 top-1 text-xs font-mono-num font-semibold ${
+                              side === 'killer' ? 'text-[#ff9ca4]' : 'text-[#ffd0a1]'
                             }`}
                           >
                             #{slotIdx + 1}
@@ -2301,11 +2301,11 @@ export function BuildCreator({ lang, t }) {
                           className="h-10 w-10 shrink-0 object-contain"
                         />
                         <div className="min-w-0">
-                          <div className="text-[11px] font-semibold text-white leading-tight line-clamp-2">
+                          <div className="text-xs font-semibold text-white leading-tight line-clamp-2">
                             {addon.displayName}
                           </div>
                           {side === 'survivor' && activeSurv?.item && (
-                            <div className="mt-0.5 text-[10px] text-white/45 truncate">
+                            <div className="mt-0.5 text-xs text-white/45 truncate">
                               {activeSurv.item.displayType}
                             </div>
                           )}
@@ -2326,14 +2326,14 @@ export function BuildCreator({ lang, t }) {
                         key={off.id}
                         type="button"
                         onClick={() => pickOffering(off)}
-                        className={`relative lane-inset p-2.5 flex items-center gap-2.5 text-left transition-colors cursor-pointer ${
+                        className={`relative rounded-xl p-2.5 flex items-center gap-2.5 text-left transition-colors cursor-pointer ${
                           selected
-                            ? 'border-[#b278eb]/75 bg-[#b278eb]/18'
-                            : 'hover:border-white/30'
+                            ? 'bg-[#b278eb]/18 ring-1 ring-[#b278eb]/75'
+                            : 'bg-white/[0.03] hover:bg-white/[0.06]'
                         }`}
                       >
                         {selected && (
-                          <span className="absolute right-1.5 top-1 rounded border border-[#b278eb]/55 bg-[#b278eb]/25 px-1.5 py-0.5 text-[9px] font-mono text-[#e8d6ff] lowercase">
+                          <span className="absolute right-1.5 top-1 text-xs text-[#e8d6ff] lowercase">
                             {side === 'killer'
                               ? '✓'
                               : activeSurv?.name?.trim() || t.builderTakenBy(activeSurvIdx + 1)}
@@ -2347,7 +2347,7 @@ export function BuildCreator({ lang, t }) {
                           className="h-10 w-10 shrink-0 object-contain"
                         />
                         <div className="min-w-0">
-                          <div className="text-[11px] font-semibold text-white leading-tight line-clamp-2">
+                          <div className="text-xs font-semibold text-white leading-tight line-clamp-2">
                             {off.displayName}
                           </div>
                         </div>
@@ -2357,7 +2357,8 @@ export function BuildCreator({ lang, t }) {
               </div>
             )}
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
       )}
     </section>
   )

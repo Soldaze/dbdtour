@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 
-export function AnimatedDotGrid() {
+export function AnimatedDotGrid({ active = true }) {
   const canvasRef = useRef(null)
+  const activeRef = useRef(active)
+  activeRef.current = active
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -17,6 +19,7 @@ export function AnimatedDotGrid() {
     let h = 0
     let dpr = 1
     let lastDraw = 0
+    let docVisible = document.visibilityState === 'visible'
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
@@ -41,11 +44,11 @@ export function AnimatedDotGrid() {
           const baseX = c * spacing + 13
           const waveA = Math.sin(c * 0.34 + t * 0.95) * Math.cos(r * 0.28 - t * 0.65)
           const waveB = Math.sin((c + r) * 0.22 - t * 0.55)
-          const ox = reduced ? 0 : waveA * 1.35
-          const oy = reduced ? 0 : waveB * 1.65
+          const ox = reduced ? 0 : waveA * 1.65
+          const oy = reduced ? 0 : waveB * 2.05
           const norm = Math.max(0, Math.min(0.999, (waveA * 0.5 + waveB * 0.5 + 1) * 0.5))
           const bIdx = Math.floor(norm * buckets)
-          const radius = 0.95 + norm * 0.22
+          const radius = 1.05 + norm * 0.32
           const px = baseX + ox
           const py = baseY + oy
           paths[bIdx].moveTo(px + radius, py)
@@ -54,51 +57,58 @@ export function AnimatedDotGrid() {
       }
 
       for (let i = 0; i < buckets; i++) {
-        const alpha = 0.18 + (i / (buckets - 1)) * 0.18
-        ctx.fillStyle = `rgba(116, 123, 134, ${alpha.toFixed(3)})`
+        const alpha = 0.26 + (i / (buckets - 1)) * 0.16
+        ctx.fillStyle = `rgba(92, 98, 108, ${alpha.toFixed(3)})`
         ctx.fill(paths[i])
       }
     }
 
     const loop = (ts) => {
-      if (ts - lastDraw >= 36) {
+      if (!activeRef.current || !docVisible || reduced) {
+        rafId = 0
+        return
+      }
+      if (ts - lastDraw >= 34) {
         lastDraw = ts
         drawFrame(ts)
       }
       rafId = requestAnimationFrame(loop)
     }
 
-    resize()
-    if (reduced) {
-      drawFrame(0)
-    } else {
-      rafId = requestAnimationFrame(loop)
+    const syncLoop = () => {
+      if (activeRef.current && docVisible && !reduced && !rafId) {
+        rafId = requestAnimationFrame(loop)
+      } else if ((!activeRef.current || !docVisible || reduced) && rafId) {
+        cancelAnimationFrame(rafId)
+        rafId = 0
+      }
     }
+
+    resize()
+    drawFrame(0)
+    syncLoop()
+
+    const onVis = () => {
+      docVisible = document.visibilityState === 'visible'
+      syncLoop()
+    }
+    document.addEventListener('visibilitychange', onVis)
 
     const ro = new ResizeObserver(() => {
       resize()
-      if (reduced) drawFrame(0)
+      if (reduced || !activeRef.current) drawFrame(0)
     })
     ro.observe(canvas)
 
+    const checkInterval = setInterval(syncLoop, 180)
+
     return () => {
+      clearInterval(checkInterval)
       cancelAnimationFrame(rafId)
       ro.disconnect()
+      document.removeEventListener('visibilitychange', onVis)
     }
   }, [])
 
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-      style={{
-        maskImage:
-          'linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)',
-        WebkitMaskImage:
-          'linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)',
-      }}
-    >
-      <canvas ref={canvasRef} className="h-full w-full block" />
-    </div>
-  )
+  return <canvas ref={canvasRef} className="h-full w-full block" />
 }

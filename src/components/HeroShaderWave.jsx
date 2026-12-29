@@ -1,9 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { GrainGradient } from '@paper-design/shaders-react'
 
-export function HeroShaderWave() {
+export function HeroShaderWave({ active = true }) {
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  )
+  const [docVisible, setDocVisible] = useState(() =>
+    typeof document !== 'undefined' ? document.visibilityState === 'visible' : true
+  )
+  const [reduced, setReduced] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
   )
   const layerRef = useRef(null)
 
@@ -12,7 +20,19 @@ export function HeroShaderWave() {
     const onChange = (e) => setIsDesktop(e.matches)
     setIsDesktop(mq.matches)
     mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
+
+    const redMq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onRed = (e) => setReduced(e.matches)
+    redMq.addEventListener('change', onRed)
+
+    const onVis = () => setDocVisible(document.visibilityState === 'visible')
+    document.addEventListener('visibilitychange', onVis)
+
+    return () => {
+      mq.removeEventListener('change', onChange)
+      redMq.removeEventListener('change', onRed)
+      document.removeEventListener('visibilitychange', onVis)
+    }
   }, [])
 
   useEffect(() => {
@@ -84,14 +104,12 @@ export function HeroShaderWave() {
     }
   }, [])
 
+  const playing = active && docVisible && !reduced
+
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
-      style={{
-        maskImage: 'linear-gradient(to bottom, black 0%, black 80%, transparent 100%)',
-        WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 80%, transparent 100%)',
-      }}
     >
       <div ref={layerRef} className="h-full w-full will-change-transform scale-[1.035]">
         <GrainGradient
@@ -100,13 +118,14 @@ export function HeroShaderWave() {
           colorBack="#000000"
           colors={['#e3e7ed', '#747b86', '#25282c']}
           softness={0.81}
-          intensity={0.15}
+          intensity={0.18}
           noise={0.36}
-          speed={0.62}
-          scale={isDesktop ? 1.42 : 1.2}
+          speed={playing ? 0.62 : 0}
+          maxPixelCount={2073600}
+          scale={isDesktop ? 1.4 : 1.2}
           rotation={0}
           offsetX={0}
-          offsetY={isDesktop ? 0.45 : 0.52}
+          offsetY={isDesktop ? 0.43 : 0.5}
           fit={isDesktop ? 'cover' : 'contain'}
         />
       </div>

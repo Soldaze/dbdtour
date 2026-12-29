@@ -3,6 +3,7 @@ import { Ban, ExternalLink, MapPin, Search } from 'lucide-react'
 import { TOURNAMENT_INFO } from '../data/tournamentData'
 import { BBD_BASE, loadDbdrData, resolveKillerBalance } from '../utils/dbdranked'
 import { KillerSelect } from './KillerSelect'
+import { ScrollReveal } from './ScrollReveal'
 
 export function PerksExplorer({ lang, t, onToneChange }) {
   const [data, setData] = useState(null)
@@ -65,20 +66,13 @@ export function PerksExplorer({ lang, t, onToneChange }) {
     <section id="perks" className="scroll-mt-16 py-12 sm:py-20">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-dot text-3xl sm:text-5xl text-white lowercase">
-            {t.perksHeading}
-          </h2>
-          <p className="mt-2.5 text-sm text-white/65 lowercase">
-            {t.perksSubtitle}{' '}
-            <a
-              href={TOURNAMENT_INFO.links.balanceChecker}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-[#e03a48]"
-            >
-              balancedbydaylight.com
-            </a>
-            .
+          <div className="sk-heading-clip">
+            <h2 data-sk-heading="" className="sk-heading-reveal font-dot text-3xl sm:text-5xl text-white lowercase">
+              {t.perksHeading}
+            </h2>
+          </div>
+          <p className="mt-2.5 max-w-[65ch] text-sm text-white/65 lowercase">
+            {t.perksSubtitle} balancedbydaylight.com.
           </p>
         </div>
 
@@ -94,70 +88,66 @@ export function PerksExplorer({ lang, t, onToneChange }) {
       </div>
 
       {!computed ? (
-        <div className="mt-10 lane-card p-8 text-sm text-white/55 lowercase">
-          {t.perksLoading}
-        </div>
+        <ScrollReveal className="mt-10">
+          <div className="lane-card p-8 text-sm text-white/55 lowercase">
+            {t.perksLoading}
+          </div>
+        </ScrollReveal>
       ) : (
-        <div className="mt-8 sm:mt-10 lane-card p-4 sm:p-7 flex flex-col gap-5 sm:gap-6">
+        <ScrollReveal className="mt-8 sm:mt-10">
+          <div className="lane-card p-4 sm:p-7 flex flex-col gap-5 sm:gap-6">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between pb-6 border-b border-white/[0.08]">
+              <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                {computed.activeKiller.portrait && (
+                  <img
+                    src={computed.activeKiller.portrait}
+                    alt={computed.activeKiller.displayName}
+                    referrerPolicy="no-referrer"
+                    className="h-14 w-12 sm:h-16 sm:w-14 rounded-xl bg-black object-cover shrink-0"
+                    loading="lazy"
+                  />
+                )}
+                <div className="min-w-0 flex-1">
+                  <label className="block text-xs text-white/55 lowercase mb-1">
+                    {t.perksSelectKiller}
+                  </label>
+                  <KillerSelect
+                    killers={computed.killerList}
+                    value={computed.activeKiller.name}
+                    onChange={setSelectedKillerName}
+                    placeholder={lang === 'en' ? 'search killer...' : 'поиск мана...'}
+                    emptyText={t.builderNotFound}
+                  />
+                </div>
+              </div>
 
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between pb-6 border-b border-white/[0.08]">
-            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-              {computed.activeKiller.portrait && (
-                <img
-                  src={computed.activeKiller.portrait}
-                  alt={computed.activeKiller.displayName}
-                  referrerPolicy="no-referrer"
-                  className="h-14 w-12 sm:h-16 sm:w-14 rounded-xl border border-white/12 bg-black object-cover shrink-0"
-                  loading="lazy"
-                />
-              )}
-              <div className="min-w-0 flex-1">
-                <label className="block text-[11px] text-white/45 lowercase mb-1">
-                  {t.perksSelectKiller}
-                </label>
-                <KillerSelect
-                  killers={computed.killerList}
-                  value={computed.activeKiller.name}
-                  onChange={setSelectedKillerName}
-                  placeholder={lang === 'en' ? 'search killer...' : 'поиск мана...'}
-                  emptyText={t.builderNotFound}
-                />
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-white/75">
+                {computed.tierNames.length > 0 && (
+                  <span className="font-mono-num">
+                    {t.perksKillerTier}: <strong className="text-white">{computed.tierNames.join(' · ')}</strong>
+                  </span>
+                )}
+                {computed.survTierNames.length > 0 && (
+                  <span className={computed.isSurvPerkless ? 'text-[#f6ba80] font-semibold' : ''}>
+                    {t.perksSurvTier}: <strong className={computed.isSurvPerkless ? 'text-[#f6ba80]' : 'text-white'}>{computed.survTierNames.join(' · ')}</strong>
+                  </span>
+                )}
+                <span className="lowercase text-white/65">
+                  {t.perksMaxRepeat(computed.maxRepetition)}
+                </span>
+                {computed.requiredMaps.length > 0 && (
+                  <span className="inline-flex items-center gap-1.5 text-[#ff9ca4]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate max-w-[260px] sm:max-w-[340px]">
+                      {computed.requiredMaps.join(' / ')}
+                    </span>
+                  </span>
+                )}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              {computed.tierNames.length > 0 && (
-                <span className="rounded-full border border-white/14 bg-white/[0.05] px-3 py-1 font-mono text-white/85">
-                  {t.perksKillerTier}: {computed.tierNames.join(' · ')}
-                </span>
-              )}
-              {computed.survTierNames.length > 0 && (
-                <span
-                  className={`rounded-full border px-3 py-1 font-mono ${
-                    computed.isSurvPerkless
-                      ? 'border-[#e2934b]/45 bg-[#e2934b]/15 text-[#f6ba80]'
-                      : 'border-white/14 bg-white/[0.05] text-white/80'
-                  }`}
-                >
-                  {t.perksSurvTier}: {computed.survTierNames.join(' · ')}
-                </span>
-              )}
-              <span className="rounded-full border border-white/14 bg-white/[0.05] px-3 py-1 text-white/80 lowercase">
-                {t.perksMaxRepeat(computed.maxRepetition)}
-              </span>
-              {computed.requiredMaps.length > 0 && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e03a48]/35 bg-[#e03a48]/12 px-3 py-1 text-[#ff9ca4]">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate max-w-[260px] sm:max-w-[340px]">
-                    {computed.requiredMaps.join(' / ')}
-                  </span>
-                </span>
-              )}
-            </div>
-          </div>
-
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap sm:overflow-visible no-scrollbar">
+            <div className="flex flex-wrap gap-1.5">
               {[
                 {
                   id: 'surv-allowed',
@@ -213,7 +203,7 @@ export function PerksExplorer({ lang, t, onToneChange }) {
           </div>
 
           {activeCombos.length > 0 && (
-            <div className="rounded-2xl border border-[#e03a48]/30 bg-[#e03a48]/[0.07] p-4 flex flex-col gap-3">
+            <div className="rounded-2xl bg-[#e03a48]/[0.08] p-4 flex flex-col gap-3">
               <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#ff9ca4] lowercase">
                 <Ban className="h-3.5 w-3.5" />
                 {t.perksComboBanner}
@@ -222,7 +212,7 @@ export function PerksExplorer({ lang, t, onToneChange }) {
                 {activeCombos.map((pair, idx) => (
                   <div
                     key={idx}
-                    className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#e03a48]/30 bg-black/70 px-3 py-1.5 text-xs text-white"
+                    className="inline-flex flex-wrap items-center gap-2 rounded-xl bg-black/55 px-3 py-1.5 text-xs text-white"
                   >
                     {pair.map((p, i) => (
                       <span key={p.id} className="inline-flex items-center gap-1.5">
@@ -254,10 +244,10 @@ export function PerksExplorer({ lang, t, onToneChange }) {
                 return (
                   <div
                     key={perk.id}
-                    className={`lane-inset p-2.5 flex items-center gap-2.5 transition-colors ${
+                    className={`rounded-xl p-2.5 flex items-center gap-2.5 transition-colors ${
                       isBanned
-                        ? 'border-[#e03a48]/30 bg-[#1a0b0e]/70'
-                        : 'hover:border-white/25'
+                        ? 'bg-[#e03a48]/[0.09]'
+                        : 'bg-white/[0.03] hover:bg-white/[0.06]'
                     }`}
                   >
                     <div className="relative shrink-0">
@@ -280,7 +270,7 @@ export function PerksExplorer({ lang, t, onToneChange }) {
                       <div className="text-xs font-semibold text-white leading-snug line-clamp-2">
                         {perk.displayName}
                       </div>
-                      <div className="mt-0.5 text-[10px] text-white/45 truncate">
+                      <div className="mt-0.5 text-xs text-white/50 truncate">
                         {perk.displayCharacter || t.perksCommon}
                       </div>
                     </div>
@@ -289,7 +279,8 @@ export function PerksExplorer({ lang, t, onToneChange }) {
               })}
             </div>
           )}
-        </div>
+          </div>
+        </ScrollReveal>
       )}
     </section>
   )

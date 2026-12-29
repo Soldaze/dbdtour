@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Minus, Plus, RotateCcw, Trophy } from 'lucide-react'
 import { getBracketWinner } from './BracketSection'
+import { BRACKET_TEAM_COUNT } from '../data/tournamentData'
 
 const LOGS_STORAGE_KEY = 'dvizhniki_dbd_match_logs_v1'
 const FOUR_K_OPTIONS = ['4к5', '4к4', '4к3', '4к2', '4к1', '4к0']
@@ -52,7 +53,7 @@ function compareSides(aSide, bSide) {
 }
 
 function formatSide(side) {
-  if (!side || !side.mode) return '—'
+  if (!side || !side.mode) return '-'
   if (side.mode === '4k') return side.fourK
   return `${side.hooks} пов (${side.fresh} фреш)`
 }
@@ -61,10 +62,10 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
   const setField = (patch) => onChange({ ...value, ...patch })
 
   return (
-    <div className="lane-inset p-4 flex flex-col gap-3">
+    <div className="lane-surface p-4 flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-semibold text-white lowercase">{title}</span>
-        <span className="text-[11px] text-white/55 lowercase">
+        <span className="text-xs text-white/55 lowercase">
           ман: <strong className="text-[#ff9ca4]">{killerTeam}</strong> · сурвы:{' '}
           <strong className="text-[#8ae0b5]">{survTeam}</strong>
         </span>
@@ -101,7 +102,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
                 : 'text-white/55 hover:text-white'
             }`}
           >
-            повесы (1–12)
+            повесы (1-12)
           </button>
         </div>
       </div>
@@ -131,7 +132,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
       {value.mode === 'hooks' && (
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1">
-            <span className="text-[11px] text-white/50 lowercase">повесы (0–12)</span>
+            <span className="text-xs text-white/55 lowercase">повесы (0-12)</span>
             <div className="flex items-center rounded-lg border border-white/15 bg-black/75 overflow-hidden">
               <button
                 type="button"
@@ -167,7 +168,7 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
             </div>
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-[11px] text-white/50 lowercase">фреш-хуки (0–{value.hooks})</span>
+            <span className="text-xs text-white/55 lowercase">фреш-хуки (0-{value.hooks})</span>
             <div className="flex items-center rounded-lg border border-white/15 bg-black/75 overflow-hidden">
               <button
                 type="button"
@@ -209,8 +210,9 @@ function HalfEditor({ title, killerTeam, survTeam, value, onChange }) {
 }
 
 export function MatchRecorder({ bracket, onApplyMatchScore }) {
+  const isFourTeams = BRACKET_TEAM_COUNT === 4
   const [logs, setLogs] = useState(loadLogs)
-  const [selectedMatchId, setSelectedMatchId] = useState('qf-1')
+  const [selectedMatchId, setSelectedMatchId] = useState(isFourTeams ? 'sf-1' : 'qf-1')
   const [copied, setCopied] = useState(false)
   const [appliedNote, setAppliedNote] = useState('')
 
@@ -222,22 +224,34 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
 
   const matches = useMemo(() => {
     const qfW = bracket.qf.map((m) => getBracketWinner(m.teamA, m.teamB, m.scoreA, m.scoreB))
-    const sf1A = qfW[0] || 'Победитель м1'
-    const sf1B = qfW[1] || 'Победитель м2'
-    const sf2A = qfW[2] || 'Победитель м3'
-    const sf2B = qfW[3] || 'Победитель м4'
+    const sf1A = isFourTeams
+      ? bracket.qf[0]?.teamA ?? 'Команда 1'
+      : qfW[0] || 'Победитель м1'
+    const sf1B = isFourTeams
+      ? bracket.qf[0]?.teamB ?? 'Команда 2'
+      : qfW[1] || 'Победитель м2'
+    const sf2A = isFourTeams
+      ? bracket.qf[1]?.teamA ?? 'Команда 3'
+      : qfW[2] || 'Победитель м3'
+    const sf2B = isFourTeams
+      ? bracket.qf[1]?.teamB ?? 'Команда 4'
+      : qfW[3] || 'Победитель м4'
     const sf1W = getBracketWinner(sf1A, sf1B, bracket.sf[0].scoreA, bracket.sf[0].scoreB)
     const sf2W = getBracketWinner(sf2A, sf2B, bracket.sf[1].scoreA, bracket.sf[1].scoreB)
 
+    const qfMatches = isFourTeams
+      ? []
+      : bracket.qf.map((m, i) => ({
+          id: m.id,
+          label: `1/4 · матч ${i + 1}: ${m.teamA} vs ${m.teamB}`,
+          teamA: m.teamA,
+          teamB: m.teamB,
+          type: 'qf',
+          index: i,
+        }))
+
     return [
-      ...bracket.qf.map((m, i) => ({
-        id: m.id,
-        label: `1/4 · матч ${i + 1}: ${m.teamA} vs ${m.teamB}`,
-        teamA: m.teamA,
-        teamB: m.teamB,
-        type: 'qf',
-        index: i,
-      })),
+      ...qfMatches,
       {
         id: 'sf-1',
         label: `1/2 · полуфинал 1: ${sf1A} vs ${sf1B}`,
@@ -263,7 +277,7 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
         index: 0,
       },
     ]
-  }, [bracket])
+  }, [bracket, isFourTeams])
 
   const activeMatch = matches.find((m) => m.id === selectedMatchId) || matches[0]
   const currentLog = logs[activeMatch.id] || EMPTY_LOG()
@@ -310,7 +324,7 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
 
   const handleApply = () => {
     onApplyMatchScore(activeMatch, String(winsA), String(winsB))
-    setAppliedNote(`счёт ${winsA} : ${winsB} внесён в сетку — не забудь нажать «опубликовать для всех»`)
+    setAppliedNote(`счёт ${winsA} : ${winsB} внесён в сетку. не забудь нажать «опубликовать для всех»`)
     setTimeout(() => setAppliedNote(''), 3500)
   }
 
@@ -319,7 +333,7 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
     const sb = side === 'B' ? '2' : '0'
     const name = side === 'A' ? activeMatch.teamA : activeMatch.teamB
     onApplyMatchScore(activeMatch, sa, sb)
-    setAppliedNote(`победитель «${name}» (${sa}:${sb}) внесён в сетку — нажми «опубликовать для всех»`)
+    setAppliedNote(`победитель «${name}» (${sa}:${sb}) внесён в сетку. нажми «опубликовать для всех»`)
     setTimeout(() => setAppliedNote(''), 3500)
   }
 
@@ -343,10 +357,10 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
   }
 
   const winnerBadge = (w) => {
-    if (!w) return <span className="text-[11px] font-mono text-white/35 lowercase">не заполнен</span>
-    if (w === 'TIE') return <span className="text-[11px] font-mono text-[#f6ba80] lowercase">ничья</span>
+    if (!w) return <span className="text-xs text-white/40 lowercase">не заполнен</span>
+    if (w === 'TIE') return <span className="text-xs text-[#f6ba80] lowercase">ничья</span>
     return (
-      <span className="text-[11px] font-mono text-[#8ae0b5]">
+      <span className="text-xs text-[#8ae0b5]">
         победа: {w === 'A' ? activeMatch.teamA : activeMatch.teamB}
       </span>
     )
@@ -360,7 +374,7 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
             протокол каток.
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-white/55 lowercase">
-            записывай результаты каждой катки (4к5–4к0 или повесы + фреш-хуки) — итог по конам считается сам и переносится в сетку одной кнопкой.
+            записывай результаты каждой катки (4к5-4к0 или повесы + фреш-хуки): итог по конам считается сам и переносится в сетку одной кнопкой.
           </p>
         </div>
 
@@ -376,7 +390,7 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
 
       <div className="lane-card p-5 flex flex-col gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="text-[11px] text-white/45 lowercase">выбери матч из сетки</span>
+          <span className="text-xs text-white/50 lowercase">выбери матч из сетки</span>
           <select
             value={activeMatch.id}
             onChange={(e) => setSelectedMatchId(e.target.value)}

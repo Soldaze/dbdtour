@@ -1,10 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, ArrowRight, ExternalLink } from 'lucide-react'
-import { AmbientBackdrop } from './components/AmbientBackdrop'
-import { HeroShaderWave } from './components/HeroShaderWave'
-import { DitherSwirl } from './components/DitherSwirl'
-import { AnimatedDotGrid } from './components/AnimatedDotGrid'
-import { HorizonShader } from './components/HorizonShader'
+import { AtmosphericStage } from './components/AtmosphericStage'
 import { ScrollReveal } from './components/ScrollReveal'
 import { HalftoneFooter } from './components/HalftoneFooter'
 import { BracketSection } from './components/BracketSection'
@@ -12,13 +8,22 @@ import { PerksExplorer } from './components/PerksExplorer'
 import { BuildCreator } from './components/BuildCreator'
 import { AdminPage } from './components/AdminPage'
 import { useTournamentState } from './hooks/useTournamentState'
+import { useSectionChoreography } from './hooks/useSectionChoreography'
 import { useLang } from './i18n'
 import { TOURNAMENT_INFO } from './data/tournamentData'
+
+function splitGraphemes(text, lang) {
+  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+    const seg = new Intl.Segmenter(lang === 'en' ? 'en' : 'ru', { granularity: 'grapheme' })
+    return Array.from(seg.segment(text), (s) => s.segment)
+  }
+  return Array.from(text)
+}
 
 function LangSwitcher({ lang, setLang }) {
   return (
     <div
-      className="fixed right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] z-50 inline-flex items-center rounded-full border border-white/15 bg-black/75 p-0.5 backdrop-blur-md"
+      className="absolute sm:fixed right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] z-50 inline-flex items-center rounded-full border border-white/15 bg-black/75 p-0.5 backdrop-blur-md"
       role="group"
       aria-label="Language"
     >
@@ -29,10 +34,10 @@ function LangSwitcher({ lang, setLang }) {
             key={code}
             type="button"
             onClick={() => setLang(code)}
-            className={`rounded-full px-3.5 py-2 sm:px-3 sm:py-1 text-[11px] font-mono font-semibold uppercase transition-colors cursor-pointer ${
+            className={`rounded-full px-3.5 py-1.5 sm:px-3 sm:py-1 text-[13px] font-semibold uppercase transition-colors cursor-pointer ${
               active
                 ? 'bg-white text-black'
-                : 'text-white/60 hover:text-white'
+                : 'text-white/65 hover:text-white'
             }`}
           >
             {code}
@@ -47,13 +52,13 @@ function RoleChip({ team, role, t }) {
   const isKiller = role === 'killer'
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-medium ${
+      className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-xs font-medium ${
         isKiller
-          ? 'border-[#e03a48]/35 bg-[#e03a48]/12 text-[#ff9ca4]'
-          : 'border-[#53b888]/35 bg-[#53b888]/12 text-[#8ae0b5]'
+          ? 'bg-[#e03a48]/14 text-[#ff9ca4]'
+          : 'bg-[#53b888]/14 text-[#8ae0b5]'
       }`}
     >
-      <span className="font-mono font-semibold text-white">{team}</span>
+      <span className="font-semibold text-white">{team}</span>
       <span className="lowercase">{isKiller ? t.rulesKillerTag : t.rulesSurvTag}</span>
     </span>
   )
@@ -61,11 +66,11 @@ function RoleChip({ team, role, t }) {
 
 function DraftRow({ draft }) {
   return (
-    <div className="lane-inset px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div className="lane-surface px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
       <span className="text-white/80 lowercase">
         <strong className="text-white font-semibold">{draft.from}</strong> · {draft.count}
       </span>
-      <span className="inline-flex items-center gap-1 text-[11px] text-white/55 lowercase">
+      <span className="inline-flex items-center gap-1 text-xs text-white/60 lowercase">
         <ArrowRight className="h-3 w-3 text-[#e03a48]" />
         {draft.picker}
       </span>
@@ -76,7 +81,13 @@ function DraftRow({ draft }) {
 export default function App() {
   const [isAdmin, setIsAdmin] = useState(() => window.location.hash === '#admin')
   const [perksTone, setPerksTone] = useState('ok')
+  const [heroInstant, setHeroInstant] = useState(() =>
+    typeof window !== 'undefined' ? window.scrollY > 40 : false
+  )
   const { lang, setLang, t } = useLang()
+  const { heroRef, stageRef, registerBand, activeLayers } = useSectionChoreography(!isAdmin)
+
+  const heroGlyphs = useMemo(() => splitGraphemes(t.heroTitle, lang), [t.heroTitle, lang])
 
   useEffect(() => {
     const onHash = () => setIsAdmin(window.location.hash === '#admin')
@@ -113,28 +124,28 @@ export default function App() {
   }
 
   return (
-    <div id="top" className="relative min-h-screen bg-black text-white flex flex-col">
+    <div id="top" className="relative min-h-screen text-white flex flex-col">
+      <AtmosphericStage stageRef={stageRef} activeLayers={activeLayers} perksTone={perksTone} />
       <LangSwitcher lang={lang} setLang={setLang} />
 
-      <AmbientBackdrop />
-
-      <section className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-black px-4 sm:px-6 pb-16 sm:pb-24 pt-20 sm:pt-12 text-center">
-        <HeroShaderWave />
-        <div
-          aria-hidden="true"
-          className="hero-ambient pointer-events-none absolute inset-0"
-        />
-
-        <div className="relative z-10 flex max-w-3xl flex-col items-center">
+      <div className="relative lg:min-h-[128svh]">
+        <section
+          ref={heroRef}
+          onFocusCapture={() => setHeroInstant(true)}
+          className={`relative lg:sticky lg:top-0 z-10 flex min-h-[100svh] flex-col items-center justify-center px-4 sm:px-6 pb-16 sm:pb-24 pt-20 sm:pt-12 text-center ${
+            heroInstant ? 'hero-instant' : ''
+          }`}
+        >
+          <div className="hero-departure relative z-10 flex max-w-3xl flex-col items-center">
           <h1
             key={lang}
-            className="font-dot text-[clamp(2.1rem,6vw,4.5rem)] leading-[1.08] tracking-[-0.04em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.85)]"
+            className="font-dot text-[clamp(2.2rem,6vw,4.5rem)] leading-[1.06] tracking-[-0.04em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.85)]"
           >
-            {t.heroTitle.split('').map((ch, idx) => (
+            {heroGlyphs.map((ch, idx) => (
               <span
                 key={`${ch}-${idx}`}
                 className="hero-glyph"
-                style={{ animationDelay: `${idx * 24}ms` }}
+                style={{ animationDelay: `${100 + idx * 40}ms` }}
               >
                 {ch === ' ' ? '\u00A0' : ch}
               </span>
@@ -142,34 +153,28 @@ export default function App() {
           </h1>
 
           <p
-            style={{ animationDelay: '340ms' }}
-            className="hero-stagger mt-5 max-w-lg text-sm sm:text-base font-medium text-white/85 leading-relaxed lowercase drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]"
+            style={{ animationDelay: '880ms' }}
+            className="hero-stagger mt-5 max-w-[52ch] text-sm sm:text-base font-medium text-white/85 leading-relaxed lowercase drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]"
           >
             {t.heroSubtitle}
           </p>
 
           <div
-            style={{ animationDelay: '460ms' }}
-            className="hero-stagger mt-8 flex w-full max-w-xs sm:max-w-none flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3"
+            style={{ animationDelay: '1020ms' }}
+            className="hero-stagger mt-8 flex w-full max-w-xs sm:max-w-none flex-col sm:flex-row items-stretch sm:items-center justify-center"
           >
             <a
               href="#bracket"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-[#e9e9e9] active:bg-[#d6d6d6] transition-colors lowercase shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-semibold text-black hover:bg-[#e9e9e9] active:bg-[#d6d6d6] transition-colors lowercase shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
             >
               {t.heroCtaBracket}
-            </a>
-            <a
-              href="#perks"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/22 bg-black/55 backdrop-blur-md px-6 py-3 text-sm font-medium text-white hover:bg-white/[0.14] hover:border-white/35 transition-colors lowercase"
-            >
-              {t.heroCtaPerks}
             </a>
           </div>
 
           <nav
             aria-label="Quick navigation"
-            style={{ animationDelay: '580ms' }}
-            className="hero-stagger mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-1 text-xs sm:text-sm font-medium text-white/75 lowercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
+            style={{ animationDelay: '1120ms' }}
+            className="hero-stagger mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-1 text-[13px] sm:text-sm font-medium text-white/75 lowercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
           >
             <a href="#rules" className="py-2 px-1 hover:text-white transition-colors">
               {t.navRules}
@@ -180,23 +185,28 @@ export default function App() {
             <a href="#perks" className="py-2 px-1 hover:text-white transition-colors">
               {t.navPerks}
             </a>
-            <a href="#builds" className="py-2 px-1 hover:text-white transition-colors">
-              {t.navBuilds}
-            </a>
-          </nav>
-        </div>
-      </section>
+              <a href="#builds" className="py-2 px-1 hover:text-white transition-colors">
+                {t.navBuilds}
+              </a>
+            </nav>
+          </div>
+        </section>
+      </div>
 
-      <div className="relative z-10 w-full overflow-hidden bg-black py-8 sm:py-12">
-        <DitherSwirl />
+      <div
+        ref={registerBand('rules')}
+        className="band-content relative z-20 w-full lg:-mt-[22svh] pt-6 pb-8 sm:pb-12"
+      >
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-10">
-          <section id="rules" className="scroll-mt-16 py-12 sm:py-16 flex flex-col gap-6 sm:gap-8">
+          <section id="rules" className="scroll-mt-12 py-12 sm:py-16 flex flex-col gap-6 sm:gap-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="font-dot text-3xl sm:text-5xl text-white lowercase">
-                  {t.rulesHeading}
-                </h2>
-                <p className="mt-2.5 max-w-2xl text-sm text-white/65 lowercase">
+                <div className="sk-heading-clip">
+                  <h2 data-sk-heading="" className="sk-heading-reveal font-dot text-3xl sm:text-5xl text-white lowercase">
+                    {t.rulesHeading}
+                  </h2>
+                </div>
+                <p className="mt-2.5 max-w-[65ch] text-sm text-white/65 lowercase">
                   {t.rulesSubtitle}
                 </p>
               </div>
@@ -212,256 +222,241 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-              {t.rounds.map((round) => (
-                <article
-                  key={round.id}
-                  className={`lane-card p-4 sm:p-6 flex flex-col justify-between gap-5 ${
-                    round.id === 'r3' ? 'border-[#e03a48]/30' : ''
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
-                      <h3 className="font-dot text-2xl text-white lowercase">{round.title}</h3>
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-mono lowercase ${
-                          round.id === 'r3'
-                            ? 'border-[#e03a48]/40 bg-[#e03a48]/12 text-[#ff9ca4]'
-                            : 'border-white/14 bg-white/[0.04] text-white/75'
-                        }`}
-                      >
-                        {round.badge}
-                      </span>
-                    </div>
-
-                    {round.drafts && round.drafts.length > 0 && (
-                      <div className="mt-4 flex flex-col gap-2">
-                        {round.drafts.map((d, i) => (
-                          <DraftRow key={i} draft={d} />
-                        ))}
+              {t.rounds.map((round, roundIdx) => (
+                <ScrollReveal key={round.id} stagger={roundIdx} className="flex">
+                  <article
+                    className={`lane-card w-full p-4 sm:p-6 flex flex-col justify-between gap-5 ${
+                      round.id === 'r3' ? 'border-[#e03a48]/30' : ''
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-baseline justify-between gap-2 pb-4 border-b border-white/[0.08]">
+                        <h3 className="font-dot text-sm font-bold text-white lowercase">{round.title}</h3>
+                        <span
+                          className={`text-xs font-medium lowercase ${
+                            round.id === 'r3' ? 'text-[#ff9ca4]' : 'text-white/55'
+                          }`}
+                        >
+                          {round.badge}
+                        </span>
                       </div>
-                    )}
 
-                    {round.noDraftNote && (
-                      <p className="mt-4 text-xs text-white/55 leading-relaxed lowercase">
-                        {round.noDraftNote}
-                      </p>
-                    )}
+                      {round.drafts && round.drafts.length > 0 && (
+                        <div className="mt-4 flex flex-col gap-2">
+                          {round.drafts.map((d, i) => (
+                            <DraftRow key={i} draft={d} />
+                          ))}
+                        </div>
+                      )}
 
-                    {round.games && (
-                      <div className="mt-4 flex flex-col gap-2">
-                        {round.games.map((g) => (
-                          <div
-                            key={g.n}
-                            className="lane-inset px-3 py-2.5 flex flex-wrap items-center justify-between gap-2"
-                          >
-                            <span className="text-[11px] font-mono text-white/45 lowercase shrink-0">
-                              {t.rulesGame(g.n)}
-                            </span>
-                            <div className="flex items-center gap-1.5">
-                              <RoleChip team={t.rulesTeam1} role={g.t1Role} t={t} />
-                              <span className="text-[10px] font-mono text-white/30">vs</span>
-                              <RoleChip team={t.rulesTeam2} role={g.t2Role} t={t} />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                      {round.noDraftNote && (
+                        <p className="mt-4 text-sm text-white/60 leading-relaxed lowercase">
+                          {round.noDraftNote}
+                        </p>
+                      )}
 
-                    {round.tieSteps && (
-                      <div className="mt-4 flex flex-col gap-3">
-                        {round.tieSteps.map((step, i) => (
-                          <div key={i} className="flex flex-col gap-2">
-                            {step.conditional && (
-                              <div className="text-[10px] font-mono uppercase tracking-wider text-[#ff9ca4] pt-1">
-                                {t.rulesIfTieAgain}
-                              </div>
-                            )}
-                            <DraftRow draft={step.draft} />
-                            <div className="lane-inset px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                              <span className="text-[11px] font-mono text-white/45 lowercase shrink-0">
-                                {t.rulesGame(step.game.n)}
+                      {round.games && (
+                        <div className="mt-4 divide-y divide-white/[0.06]">
+                          {round.games.map((g) => (
+                            <div
+                              key={g.n}
+                              className="py-2.5 flex flex-wrap items-center justify-between gap-2"
+                            >
+                              <span className="text-xs text-white/55 lowercase shrink-0">
+                                {t.rulesGame(g.n)}
                               </span>
                               <div className="flex items-center gap-1.5">
-                                <RoleChip team={step.game.left} role={step.game.leftRole} t={t} />
-                                <span className="text-[10px] font-mono text-white/30">vs</span>
-                                <RoleChip team={step.game.right} role={step.game.rightRole} t={t} />
+                                <RoleChip team={t.rulesTeam1} role={g.t1Role} t={t} />
+                                <span className="text-xs text-white/35">vs</span>
+                                <RoleChip team={t.rulesTeam2} role={g.t2Role} t={t} />
                               </div>
                             </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </article>
+                          ))}
+                        </div>
+                      )}
+
+                      {round.tieSteps && (
+                        <div className="mt-4 flex flex-col gap-3">
+                          {round.tieSteps.map((step, i) => (
+                            <div key={i} className="flex flex-col gap-2">
+                              {step.conditional && (
+                                <div className="text-xs font-medium text-[#ff9ca4] pt-1 lowercase">
+                                  {t.rulesIfTieAgain}
+                                </div>
+                              )}
+                              <DraftRow draft={step.draft} />
+                              <div className="py-2 flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-xs text-white/55 lowercase shrink-0">
+                                  {t.rulesGame(step.game.n)}
+                                </span>
+                                <div className="flex items-center gap-1.5">
+                                  <RoleChip team={step.game.left} role={step.game.leftRole} t={t} />
+                                  <span className="text-xs text-white/35">vs</span>
+                                  <RoleChip team={step.game.right} role={step.game.rightRole} t={t} />
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                </ScrollReveal>
               ))}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-              <div className="lg:col-span-5 lane-card p-4 sm:p-7 flex flex-col">
-                <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
-                  <h3 className="inline-flex items-center gap-2.5 text-base font-semibold text-white lowercase">
-                    <img
-                      src="./images/icon-killer.png"
-                      alt="Killer"
-                      className="h-7 w-7 object-contain"
-                    />
-                    {t.scoring4kTitle}
-                  </h3>
-                  <span className="text-xs font-mono text-[#e03a48]">{t.scoring4kBadge}</span>
-                </div>
-                <p className="mt-4 text-xs text-white/65 leading-relaxed lowercase">
-                  {t.scoring4kDesc}
-                </p>
-
-                <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
-                  {t.scoring4kGrades.map((g, idx) => {
-                    const gensLeft = 5 - idx
-                    return (
-                      <div
-                        key={g.code}
-                        className={`rounded-2xl border p-3.5 flex flex-col justify-between gap-2 ${
-                          idx === 0
-                            ? 'border-[#e03a48]/50 bg-[#e03a48]/[0.10]'
-                            : 'border-white/[0.08] bg-black/60'
-                        }`}
-                      >
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span
-                            className={`font-dot text-2xl leading-none font-mono-num ${
-                              idx === 0 ? 'text-[#ff8a93]' : 'text-white'
-                            }`}
-                          >
-                            {g.code}
-                          </span>
-                          <span className="text-[10px] font-mono text-white/45 lowercase">
-                            {g.gens}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1" aria-hidden="true">
-                          {Array.from({ length: 5 }, (_, dotIdx) => (
-                            <span
-                              key={dotIdx}
-                              className={`h-1.5 flex-1 rounded-full ${
-                                dotIdx < gensLeft ? 'bg-[#e03a48]' : 'bg-white/[0.09]'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 lane-card p-4 sm:p-7 flex flex-col justify-between gap-5">
-                <div>
+            <ScrollReveal>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <div className="lg:col-span-5 lane-card p-4 sm:p-7 flex flex-col">
                   <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
-                    <h3 className="inline-flex items-center gap-2.5 text-base font-semibold text-white lowercase">
+                    <h3 className="inline-flex items-center gap-2.5 text-sm font-semibold text-white lowercase">
                       <img
-                        src="./images/icon-survivor.png"
-                        alt="Survivors"
+                        src="./images/icon-killer.png"
+                        alt="Killer"
                         className="h-7 w-7 object-contain"
                       />
-                      {t.scoringHooksTitle}
+                      {t.scoring4kTitle}
                     </h3>
-                    <span className="text-xs font-mono text-[#53b888]">{t.scoringHooksBadge}</span>
+                    <span className="text-xs font-medium text-[#e03a48]">{t.scoring4kBadge}</span>
                   </div>
-
-                  <p className="mt-4 text-sm text-white/75 leading-relaxed lowercase">
-                    {t.scoringHooksLead}
+                  <p className="mt-4 max-w-[65ch] text-sm text-white/65 leading-relaxed lowercase">
+                    {t.scoring4kDesc}
                   </p>
 
-                  <div className="mt-5">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-3">
-                      {t.scoringFreshTitle}
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {t.scoringFreshPoints.map((pt, idx) => (
+                  <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
+                    {t.scoring4kGrades.map((g, idx) => {
+                      const gensLeft = 5 - idx
+                      return (
                         <div
-                          key={pt.label}
-                          className={`rounded-2xl border p-4 flex flex-col gap-2 ${
-                            idx === 2
-                              ? 'border-[#53b888]/40 bg-[#53b888]/[0.07]'
-                              : 'border-white/[0.08] bg-black/55'
+                          key={g.code}
+                          className={`rounded-2xl p-3.5 flex flex-col justify-between gap-2 ${
+                            idx === 0
+                              ? 'bg-[#e03a48]/[0.12]'
+                              : 'bg-white/[0.03]'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-baseline justify-between gap-2">
                             <span
-                              className={`text-xs font-semibold lowercase ${
+                              className={`font-dot text-sm font-bold leading-none font-mono-num ${
+                                idx === 0 ? 'text-[#ff8a93]' : 'text-white'
+                              }`}
+                            >
+                              {g.code}
+                            </span>
+                            <span className="text-xs text-white/55 lowercase">
+                              {g.gens}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1" aria-hidden="true">
+                            {Array.from({ length: 5 }, (_, dotIdx) => (
+                              <span
+                                key={dotIdx}
+                                className={`h-1.5 flex-1 rounded-full ${
+                                  dotIdx < gensLeft ? 'bg-[#e03a48]' : 'bg-white/[0.09]'
+                                }`}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 lane-card p-4 sm:p-7 flex flex-col justify-between gap-5">
+                  <div>
+                    <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+                      <h3 className="inline-flex items-center gap-2.5 text-sm font-semibold text-white lowercase">
+                        <img
+                          src="./images/icon-survivor.png"
+                          alt="Survivors"
+                          className="h-7 w-7 object-contain"
+                        />
+                        {t.scoringHooksTitle}
+                      </h3>
+                      <span className="text-xs font-medium text-[#53b888]">{t.scoringHooksBadge}</span>
+                    </div>
+
+                    <p className="mt-4 max-w-[65ch] text-sm text-white/75 leading-relaxed lowercase">
+                      {t.scoringHooksLead}
+                    </p>
+
+                    <div className="mt-5">
+                      <div className="text-xs font-semibold text-white/55 mb-3 lowercase">
+                        {t.scoringFreshTitle}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        {t.scoringFreshPoints.map((pt, idx) => (
+                          <div
+                            key={pt.label}
+                            className={`rounded-2xl p-4 flex flex-col gap-2 ${
+                              idx === 2
+                                ? 'bg-[#53b888]/[0.09]'
+                                : 'bg-white/[0.03]'
+                            }`}
+                          >
+                            <span
+                              className={`text-sm font-semibold lowercase ${
                                 idx === 2 ? 'text-[#8ae0b5]' : 'text-white'
                               }`}
                             >
                               {pt.label}
                             </span>
-                            <span className="font-mono text-[10px] text-white/35">
-                              0{idx + 1}
-                            </span>
+                            <p className="text-xs text-white/65 leading-relaxed lowercase">
+                              {pt.text}
+                            </p>
                           </div>
-                          <p className="text-xs text-white/65 leading-relaxed lowercase">
-                            {pt.text}
-                          </p>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="rounded-2xl border border-[#e03a48]/55 bg-[#e03a48]/[0.13] px-5 py-4 flex items-start gap-3">
-                  <AlertTriangle className="h-5 w-5 text-[#ff8a93] shrink-0 mt-0.5" />
-                  <div>
-                    <div className="font-dot text-lg sm:text-xl text-white uppercase tracking-wide">
-                      {t.scoringHatchAlert}
+                  <div className="rounded-2xl bg-[#e03a48]/[0.14] px-5 py-4 flex items-start gap-3">
+                    <AlertTriangle className="h-5 w-5 text-[#ff8a93] shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-dot text-sm font-bold text-white lowercase tracking-wide">
+                        {t.scoringHatchAlert}
+                      </div>
+                      <p className="mt-1 text-xs text-[#ffb4ba] lowercase">
+                        {t.scoringHatchSub}
+                      </p>
                     </div>
-                    <p className="mt-1 text-xs text-[#ffb4ba] lowercase">
-                      {t.scoringHatchSub}
-                    </p>
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </section>
         </div>
       </div>
 
-      <div className="relative z-10 w-full overflow-hidden bg-black">
-        <AnimatedDotGrid />
+      <div ref={registerBand('bracket')} className="band-content relative z-20 w-full">
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-10">
-          <ScrollReveal>
-            <BracketSection
-              bracket={bracket}
-              syncStatus={syncStatus}
-              lastUpdated={lastUpdated}
-              onRefresh={fetchLiveBracket}
-              lang={lang}
-              t={t}
-            />
-          </ScrollReveal>
+          <BracketSection
+            bracket={bracket}
+            syncStatus={syncStatus}
+            lastUpdated={lastUpdated}
+            onRefresh={fetchLiveBracket}
+            lang={lang}
+            t={t}
+          />
         </div>
       </div>
 
-      <div className="relative z-10 w-full overflow-hidden bg-black">
-        <div
-          aria-hidden="true"
-          data-tone={perksTone}
-          className="reflected-light-field pointer-events-none absolute inset-0 z-0"
-        />
+      <div ref={registerBand('perks')} className="band-content relative z-20 w-full">
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-10">
-          <ScrollReveal>
-            <PerksExplorer lang={lang} t={t} onToneChange={setPerksTone} />
-          </ScrollReveal>
+          <PerksExplorer lang={lang} t={t} onToneChange={setPerksTone} />
         </div>
       </div>
 
-      <div className="relative z-10 w-full overflow-hidden bg-black">
-        <HorizonShader />
+      <div ref={registerBand('builds')} className="band-content relative z-20 w-full">
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-10">
-          <ScrollReveal>
-            <BuildCreator lang={lang} t={t} />
-          </ScrollReveal>
+          <BuildCreator lang={lang} t={t} />
         </div>
       </div>
 
-      <HalftoneFooter word={t.footerWord} t={t} />
+      <div ref={registerBand('footer')} className="relative z-20 w-full">
+        <HalftoneFooter word={t.footerWord} t={t} />
+      </div>
     </div>
   )
 }

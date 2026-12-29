@@ -7,7 +7,7 @@ export const TRANSLATIONS = {
     pageTitle: 'турнир Dead By Daylight',
     heroTitle: 'ДВИЖНИКИ DBD',
     heroSubtitle:
-      'турнир по dead by daylight для команд по 4 игрока включая мана. драфт манов, система 4к5–4к0 и фреш-хуков, живая сетка и баланс dbdranked.',
+      'турнир по dead by daylight для команд по 4 игрока включая мана. драфт манов, система 4к5-4к0 и фреш-хуков, живая сетка и баланс dbdranked.',
     heroCtaBracket: 'сетка турнира',
     heroCtaPerks: 'перки dbdranked',
     navScoring: 'результаты',
@@ -37,11 +37,11 @@ export const TRANSLATIONS = {
     ],
     cardBalanceCta: 'открыть balance checker',
     cardWinLabel: 'определение победы',
-    cardWinValue: '4к5–4к0 / хуки',
+    cardWinValue: '4к5-4к0 / хуки',
     cardWinDesc: 'повешения + механика фреш-хуков',
     cardWinItems: [
       'никто не выжил: градация от 4к5 до 4к0',
-      'есть выжившие: счёт по повесам (1–12)',
+      'есть выжившие: счёт по повесам (1-12)',
       'равные повесы решает число фреш-хуков',
     ],
 
@@ -49,7 +49,7 @@ export const TRANSLATIONS = {
     scoringSubtitle: 'без сложных калькуляторов: результат катки фиксируется по 4K-шкале или по повешениям и фреш-хукам.',
     scoring4kTitle: 'если никто не выжил (4K)',
     scoring4kBadge: '6 результатов',
-    scoring4kDesc: 'чем больше осталось непочиненных генераторов на момент смерти всех 4 выживших — тем выше результат маньяка:',
+    scoring4kDesc: 'чем больше осталось непочиненных генераторов на момент смерти всех 4 выживших, тем выше результат маньяка:',
     scoring4kGrades: [
       { code: '4к5', gens: '5 генов', note: 'все мертвы на 5 генераторах' },
       { code: '4к4', gens: '4 гена', note: 'все мертвы на 4 генераторах' },
@@ -58,8 +58,8 @@ export const TRANSLATIONS = {
       { code: '4к1', gens: '1 ген', note: 'все мертвы на 1 генераторе' },
       { code: '4к0', gens: '0 генов', note: 'все мертвы на 0 генераторах' },
     ],
-    scoringHooksTitle: 'если есть выжившие — повешения и фреш-хуки',
-    scoringHooksBadge: '1–12 повесов',
+    scoringHooksTitle: 'если есть выжившие: повешения и фреш-хуки',
+    scoringHooksBadge: '1-12 повесов',
     scoringHooksLead:
       'если хотя бы один сурв выжил, результат определяется по общему числу стадий повешения (от 1 до 12). при равенстве повесов исход решает число фреш-хуков.',
     scoringFreshTitle: 'как работают фреш-хуки',
@@ -85,8 +85,8 @@ export const TRANSLATIONS = {
     bracketRefresh: 'обновить',
     bracketDemo: 'демо-режим',
     bracketError: 'нет связи с worker',
-    bracketLive: 'live · cloudflare kv',
-    bracketLiveAt: (time) => `live · обновлено в ${time}`,
+    bracketLive: 'обновляется с сервера',
+    bracketLiveAt: (time) => `обновлено в ${time}`,
     bracketQf: '1/4 финала',
     bracketSf: '1/2 финала',
     bracketFinalLabel: 'гранд-финал',
@@ -121,7 +121,7 @@ export const TRANSLATIONS = {
 
     builderHeading: 'конструктор билдов.',
     builderSubtitle:
-      'выбери мана и только разрешённые по DBDRanked перки (на сурвах — сразу вся четвёрка без повторов) и скачай png-карточку.',
+      'выбери мана и разрешённые по DBDRanked перки (на сурвах вся четвёрка без повторов) и скачай png-карточку.',
     builderClearAll: 'очистить слоты',
     builderLoading: 'загрузка конструктора dbdranked...',
     builderKillerSide: 'маньяк',
@@ -243,7 +243,7 @@ export const TRANSLATIONS = {
     pageTitle: 'tournament Dead by Daylight',
     heroTitle: 'ДВИЖНИКИ DBD',
     heroSubtitle:
-      'dead by daylight tournament for 4-player teams (killer included). killer draft, 4k5–4k0 & fresh hooks scoring, live bracket and dbdranked balance.',
+      'dead by daylight tournament for 4-player teams (killer included). killer draft, 4k5-4k0 & fresh hooks scoring, live bracket and dbdranked balance.',
     heroCtaBracket: 'bracket',
     heroCtaPerks: 'dbdranked perks',
     navScoring: 'results',
@@ -273,11 +273,11 @@ export const TRANSLATIONS = {
     ],
     cardBalanceCta: 'open balance checker',
     cardWinLabel: 'deciding wins',
-    cardWinValue: '4k5–4k0 / hooks',
+    cardWinValue: '4k5-4k0 / hooks',
     cardWinDesc: 'hook stages + fresh hooks tiebreaker',
     cardWinItems: [
       'no escapes: 6 tiers from 4k5 down to 4k0',
-      'with escapes: total hook stages (1–12)',
+      'with escapes: total hook stages (1-12)',
       'equal hooks resolved by fresh hooks count',
     ],
 
@@ -294,10 +294,10 @@ export const TRANSLATIONS = {
       { code: '4k1', gens: '1 gen left', note: 'all 4 dead at 1 generator' },
       { code: '4k0', gens: '0 gens left', note: 'all 4 dead at 0 generators' },
     ],
-    scoringHooksTitle: 'if anyone escapes — hooks & fresh hooks',
-    scoringHooksBadge: '1–12 hooks',
+    scoringHooksTitle: 'if anyone escapes: hooks & fresh hooks',
+    scoringHooksBadge: '1-12 hooks',
     scoringHooksLead:
-      'when at least one survivor escapes, the result is decided by total hook stages (1–12). if hook stages are tied, fresh hooks decide the winner.',
+      'when at least one survivor escapes, the result is decided by total hook stages (1-12). if hook stages are tied, fresh hooks decide the winner.',
     scoringFreshTitle: 'how fresh hooks work',
     scoringFreshPoints: [
       {
@@ -321,8 +321,8 @@ export const TRANSLATIONS = {
     bracketRefresh: 'refresh',
     bracketDemo: 'demo mode',
     bracketError: 'worker unreachable',
-    bracketLive: 'live · cloudflare kv',
-    bracketLiveAt: (time) => `live · updated ${time}`,
+    bracketLive: 'synced from server',
+    bracketLiveAt: (time) => `updated ${time}`,
     bracketQf: 'quarterfinals',
     bracketSf: 'semifinals',
     bracketFinalLabel: 'grand final',
