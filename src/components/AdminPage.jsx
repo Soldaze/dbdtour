@@ -12,6 +12,7 @@ export function AdminPage({
   onResetBracket,
   onPublish,
   onExitAdmin,
+  t,
 }) {
   const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_SESSION_KEY) || '')
   const [unlocked, setUnlocked] = useState(() => !WORKER_API_URL)
@@ -262,7 +263,7 @@ export function AdminPage({
               <div className="flex flex-wrap items-center gap-2.5 text-sm text-white/70 lowercase">
                 <span>выбери победителя кнопкой в карточке матча или скорректируй счёт.</span>
                 {hasUnsaved && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e2934b]/45 bg-[#e2934b]/12 px-2.5 py-0.5 text-[11px] font-mono text-[#f6ba80]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e2934b]/45 bg-[#e2934b]/12 px-2.5 py-0.5 text-xs font-medium text-[#f6ba80]">
                     не опубликовано
                   </span>
                 )}
@@ -321,6 +322,7 @@ export function AdminPage({
               onUpdateSf={updateSf}
               onUpdateFinal={updateFinal}
               onSetMatchScores={applyMatchScore}
+              t={t}
             />
 
             <div className="border-t border-white/[0.08] pt-6">

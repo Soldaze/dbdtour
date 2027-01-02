@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Minus, Plus, RotateCcw, Trophy } from 'lucide-react'
-import { getBracketWinner } from './BracketSection'
+import { getBracketLoser, getBracketWinner } from './BracketSection'
 import { BRACKET_TEAM_COUNT } from '../data/tournamentData'
 
 const LOGS_STORAGE_KEY = 'dvizhniki_dbd_match_logs_v1'
@@ -238,6 +238,8 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
       : qfW[3] || 'Победитель м4'
     const sf1W = getBracketWinner(sf1A, sf1B, bracket.sf[0].scoreA, bracket.sf[0].scoreB)
     const sf2W = getBracketWinner(sf2A, sf2B, bracket.sf[1].scoreA, bracket.sf[1].scoreB)
+    const sf1L = getBracketLoser(sf1A, sf1B, bracket.sf[0].scoreA, bracket.sf[0].scoreB)
+    const sf2L = getBracketLoser(sf2A, sf2B, bracket.sf[1].scoreA, bracket.sf[1].scoreB)
 
     const qfMatches = isFourTeams
       ? []
@@ -249,6 +251,19 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
           type: 'qf',
           index: i,
         }))
+
+    const thirdMatch = isFourTeams
+      ? [
+          {
+            id: 'third-1',
+            label: `за 3 место: ${sf1L || 'Проигравший 1/2 #1'} vs ${sf2L || 'Проигравший 1/2 #2'}`,
+            teamA: sf1L || 'Проигравший 1/2 #1',
+            teamB: sf2L || 'Проигравший 1/2 #2',
+            type: 'qf',
+            index: 2,
+          },
+        ]
+      : []
 
     return [
       ...qfMatches,
@@ -270,12 +285,13 @@ export function MatchRecorder({ bracket, onApplyMatchScore }) {
       },
       {
         id: 'final-1',
-        label: `финал: ${sf1W || 'Победитель 1/2 #1'} vs ${sf2W || 'Победитель 1/2 #2'}`,
+        label: `финал (1-2 место): ${sf1W || 'Победитель 1/2 #1'} vs ${sf2W || 'Победитель 1/2 #2'}`,
         teamA: sf1W || 'Победитель 1/2 #1',
         teamB: sf2W || 'Победитель 1/2 #2',
         type: 'final',
         index: 0,
       },
+      ...thirdMatch,
     ]
   }, [bracket, isFourTeams])
 

@@ -14,15 +14,17 @@ export function AtmosphericStage({ stageRef, activeLayers, perksTone }) {
       }}
     >
       <div
-        className="absolute inset-0 hero-env-enter will-change-transform"
+        className="absolute inset-0 will-change-transform"
         style={{
           opacity: 'var(--stage-hero, 1)',
           transform: 'var(--stage-hero-tf, none)',
           visibility: activeLayers.hero ? 'visible' : 'hidden',
         }}
       >
-        <HeroShaderWave active={activeLayers.hero} />
-        <div className="hero-ambient pointer-events-none absolute inset-0" />
+        <div className="hero-env-enter absolute inset-0">
+          <HeroShaderWave active={activeLayers.hero} />
+          <div className="hero-ambient pointer-events-none absolute inset-0" />
+        </div>
       </div>
 
       <div

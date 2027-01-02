@@ -9,6 +9,12 @@ export function getBracketWinner(teamA, teamB, scoreA, scoreB) {
   return a > b ? teamA : teamB
 }
 
+export function getBracketLoser(teamA, teamB, scoreA, scoreB) {
+  const winner = getBracketWinner(teamA, teamB, scoreA, scoreB)
+  if (!winner) return null
+  return winner === teamA ? teamB : teamA
+}
+
 export function MatchNode({
   matchLabel,
   seedA,
@@ -71,9 +77,9 @@ export function MatchNode({
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border transition-[border-color,background-color,box-shadow] ${
+      className={`overflow-hidden rounded-2xl border transition-[border-color,background-color] ${
         isFinal
-          ? 'border-[#e03a48]/55 bg-[#110b0d]/95 shadow-[0_0_40px_rgba(224,58,72,0.14)]'
+          ? 'border-[#e03a48]/55 bg-[#0b0b0d]/95'
           : winner && editable
             ? 'border-[#53b888]/35 bg-[#0b0b0d]/95'
             : 'border-white/[0.10] bg-[#0b0b0d]/95 hover:border-white/[0.22]'
@@ -117,9 +123,10 @@ export function MatchNode({
             <input
               type="text"
               maxLength={60}
+              placeholder="TBD"
               value={teamA}
               onChange={(e) => onChangeTeamA(e.target.value)}
-              className="min-w-0 flex-1 bg-transparent text-xs font-medium text-white outline-none border-b border-white/15 focus:border-white/60"
+              className="min-w-0 flex-1 bg-transparent text-sm font-medium text-white placeholder:text-white/25 outline-none border-b border-white/15 focus:border-white/60"
             />
           ) : (
             <span className={`truncate text-sm ${aWon ? 'font-semibold text-white' : ''}`}>
@@ -186,9 +193,10 @@ export function MatchNode({
             <input
               type="text"
               maxLength={60}
+              placeholder="TBD"
               value={teamB}
               onChange={(e) => onChangeTeamB(e.target.value)}
-              className="min-w-0 flex-1 bg-transparent text-xs font-medium text-white outline-none border-b border-white/15 focus:border-white/60"
+              className="min-w-0 flex-1 bg-transparent text-sm font-medium text-white placeholder:text-white/25 outline-none border-b border-white/15 focus:border-white/60"
             />
           ) : (
             <span className={`truncate text-sm ${bWon ? 'font-semibold text-white' : ''}`}>
@@ -335,15 +343,29 @@ export function BracketTree({
     bracket.sf[1].scoreA,
     bracket.sf[1].scoreB
   )
+  const sf1Loser = getBracketLoser(
+    sf1TeamA,
+    sf1TeamB,
+    bracket.sf[0].scoreA,
+    bracket.sf[0].scoreB
+  )
+  const sf2Loser = getBracketLoser(
+    sf2TeamA,
+    sf2TeamB,
+    bracket.sf[1].scoreA,
+    bracket.sf[1].scoreB
+  )
 
   const finalTeamA = sf1Winner || (t ? t.bracketSfWinnerOf(1) : 'победитель 1/2 #1')
   const finalTeamB = sf2Winner || (t ? t.bracketSfWinnerOf(2) : 'победитель 1/2 #2')
-  const champion = getWinnerOrNull(
-    finalTeamA,
-    finalTeamB,
-    bracket.final.scoreA,
-    bracket.final.scoreB
-  )
+  const finalReady = Boolean(sf1Winner && sf2Winner)
+  const champion = finalReady
+    ? getWinnerOrNull(finalTeamA, finalTeamB, bracket.final.scoreA, bracket.final.scoreB)
+    : null
+
+  const thirdMatch = bracket.qf[2] || { scoreA: '', scoreB: '' }
+  const thirdTeamA = sf1Loser || (t ? t.bracketSfLoserOf(1) : 'проигравший 1/2 #1')
+  const thirdTeamB = sf2Loser || (t ? t.bracketSfLoserOf(2) : 'проигравший 1/2 #2')
 
   return (
     <div className="lane-card p-4 sm:p-8 overflow-x-auto">
@@ -392,7 +414,7 @@ export function BracketTree({
           </>
         )}
 
-        <div className="flex flex-col justify-between">
+        <div className="flex flex-col justify-between lg:col-start-1 lg:row-start-1">
           <div className="text-xs font-medium text-white/55 lowercase">
             {t ? t.bracketSf : '1/2 финала'}
           </div>
@@ -436,13 +458,13 @@ export function BracketTree({
           </div>
         </div>
 
-        <div className="hidden lg:flex flex-col justify-center pt-6">
+        <div className="hidden lg:flex flex-col justify-center pt-6 lg:col-start-2 lg:row-start-1">
           <BracketConnector heightClass="h-[58%]" />
         </div>
 
-        <div className="flex flex-col justify-between">
+        <div className="flex flex-col justify-between lg:col-start-3 lg:row-start-1">
           <div className="text-xs font-medium text-[#e03a48] lowercase">
-            {t ? t.bracketFinalLabel : 'гранд-финал'}
+            {t ? t.bracketFinalLabel : 'финал · 1-2 место'}
           </div>
           <div className="flex flex-1 flex-col justify-center gap-5 py-4">
             <MatchNode
@@ -461,23 +483,45 @@ export function BracketTree({
               waitLabel={t?.bracketWait}
             />
 
-            <div className="focal-conic-wrap">
-              <div className="focal-conic-inner p-4 flex items-center gap-3.5">
+            {!isFourTeams && (
+              <div className="rounded-2xl border border-white/[0.10] bg-[#0b0b0d]/95 p-4 flex items-center gap-3.5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e03a48]/15 border border-[#e03a48]/35 text-[#e03a48] shrink-0">
                   <Trophy className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
                   <div className="text-xs text-white/55 lowercase">
-                    {t ? t.bracketChampionLabel : 'чемпион движники dbd'}
+                    {t ? t.bracketChampionLabel : '1 место · чемпион'}
                   </div>
                   <div className="mt-0.5 text-sm font-semibold text-white truncate">
                     {champion || (t ? t.bracketChampionTbd : 'определится в финале')}
                   </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
+
+        {isFourTeams && (
+          <div className="flex flex-col gap-3 lg:col-start-1 lg:row-start-2 lg:pt-6">
+            <div className="text-xs font-medium text-white/55 lowercase">
+              {t ? t.bracketThirdLabel : 'за 3 место'}
+            </div>
+            <MatchNode
+              matchLabel={t ? t.bracketThirdMatch : 'матч за 3 место'}
+              teamA={thirdTeamA}
+              teamB={thirdTeamB}
+              scoreA={thirdMatch.scoreA}
+              scoreB={thirdMatch.scoreB}
+              editable={editable}
+              canEditNames={false}
+              onChangeScoreA={(v) => onUpdateQf?.(2, 'scoreA', v)}
+              onChangeScoreB={(v) => onUpdateQf?.(2, 'scoreB', v)}
+              onSetScores={(sa, sb) => onSetMatchScores?.({ type: 'qf', index: 2 }, sa, sb)}
+              doneLabel={t?.bracketDone}
+              waitLabel={t?.bracketWait}
+            />
+          </div>
+        )}
       </div>
     </div>
   )

@@ -119,6 +119,7 @@ export default function App() {
         onResetBracket={resetBracket}
         onPublish={publishBracketToWorker}
         onExitAdmin={exitAdmin}
+        t={t}
       />
     )
   }
